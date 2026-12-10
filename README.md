@@ -11,7 +11,7 @@ PC 한 대에서 도는 로컬 언어 모델(Gemma 4 31B Q8_0, llama.cpp, RTX 30
 - 세로(쇼츠): [videos/services_intro_shorts.mp4](videos/services_intro_shorts.mp4)
 - 가로: [videos/services_intro_wide.mp4](videos/services_intro_wide.mp4)
 
-화면은 검사 때 찍힌 실제 캡처입니다. 소리는 없습니다.
+화면은 검사 때 찍힌 실제 캡처입니다. 효과음은 편집 단계에서 합성해 얹은 것입니다.
 
 ## 폴더
 
