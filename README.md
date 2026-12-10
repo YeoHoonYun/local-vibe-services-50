@@ -1,8 +1,8 @@
-# 로컬 모델이 만든 업무용 웹서비스 49개
+# 로컬 모델이 만든 업무용 웹서비스 50개
 
 PC 한 대에서 도는 로컬 언어 모델(Gemma 4 31B Q8_0, llama.cpp, RTX 3090 두 장)이 백엔드, 데이터베이스 스키마, 화면까지 서비스 하나를 통째로 작성한 결과입니다. 외부 AI 서비스는 쓰지 않았습니다.
 
-목표 50개 중 **49개**가 자동 검사 28개를 모두 통과했습니다. 통과한 것만 올렸습니다. 아직 통과하지 못한 것: 45번.
+목표 50개 중 **50개**가 자동 검사 28개를 모두 통과했습니다. 통과한 것만 올렸습니다.
 
 전체 실험 설명과 다른 과제는 [local-vibe-coding](https://github.com/YeoHoonYun/local-vibe-coding)에 있습니다.
 
@@ -85,13 +85,13 @@ PC 한 대에서 도는 로컬 언어 모델(Gemma 4 31B Q8_0, llama.cpp, RTX 30
 |---|---|---|---|
 | [![](services/41/desktop.png)](services/41) | [![](services/42/desktop.png)](services/42) | [![](services/43/desktop.png)](services/43) | [![](services/44/desktop.png)](services/44) |
 
-| 46 프롬프트 버전 | 47 모델 평가 기록 | 48 RAG 문서 카탈로그 | 49 에이전트 작업 큐 |
+| 45 API 목록 | 46 프롬프트 버전 | 47 모델 평가 기록 | 48 RAG 문서 카탈로그 |
 |---|---|---|---|
-| [![](services/46/desktop.png)](services/46) | [![](services/47/desktop.png)](services/47) | [![](services/48/desktop.png)](services/48) | [![](services/49/desktop.png)](services/49) |
+| [![](services/45/desktop.png)](services/45) | [![](services/46/desktop.png)](services/46) | [![](services/47/desktop.png)](services/47) | [![](services/48/desktop.png)](services/48) |
 
-| 50 인수 테스트 관리 |
-|---|
-| [![](services/50/desktop.png)](services/50) |
+| 49 에이전트 작업 큐 | 50 인수 테스트 관리 |
+|---|---|
+| [![](services/49/desktop.png)](services/49) | [![](services/50/desktop.png)](services/50) |
 
 ## 라이선스
 

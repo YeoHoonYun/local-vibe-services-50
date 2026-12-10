@@ -1,0 +1,15 @@
+{
+ "id": "45",
+ "name": "API 목록",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "6f2ba58e4d03139f150ddb5ef81147a6c2750d1b2f04280a8e76c7c8f2060fec",
+  "worker.mjs": "9f76d7878b5b03df3e8fa2cfb4ad2c7f92ff3654986ec682fb93d764ed84b3fc",
+  "ui.html": "efdebea85f8bc012a1572be1bf9fc27be65db485955441fa395ecd33cd27aa43"
+ }
+}
