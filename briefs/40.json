@@ -1,0 +1,51 @@
+{
+  "id": "40",
+  "slug": "learning",
+  "category": "커뮤니티",
+  "name": "학습 진도",
+  "statuses": [
+    "planned",
+    "studying",
+    "completed"
+  ],
+  "transitions": {
+    "planned": [
+      "studying"
+    ],
+    "studying": [
+      "completed"
+    ],
+    "completed": []
+  },
+  "fields": [
+    {
+      "key": "topic",
+      "type": "text",
+      "label": "학습주제",
+      "required": true,
+      "sample": "검증 학습주제"
+    },
+    {
+      "key": "progress",
+      "type": "number",
+      "label": "진행률",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "주제별 학습 계획과 진도, 완료율",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s40_",
+  "rag_query": "학습 진도 주제별 학습 계획과 진도, 완료율 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "분류형 카드와 작업 대시보드"
+}

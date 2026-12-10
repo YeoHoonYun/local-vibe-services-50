@@ -1,0 +1,15 @@
+{
+ "id": "33",
+ "name": "공급업체 관리",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "480488e105e5def0c8e99365f2cf4d2f6eac57b33b14c6f07601837a863a9298",
+  "worker.mjs": "5205147155e38f1529d9f785acde08914169fabd50c4a76f18c1994ec481f22a",
+  "ui.html": "990a6a7d061beac25fdbb22cdf1f89147879b5d3651f501aae94979699f5905a"
+ }
+}

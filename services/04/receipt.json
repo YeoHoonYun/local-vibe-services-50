@@ -1,0 +1,15 @@
+{
+ "id": "04",
+ "name": "회의 액션",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "c6be159a5ca229eea050a4b6fa6f4ff7211cc2905ffb28c7995ca224ed786d84",
+  "worker.mjs": "40885d89ad3d6e50086a6e3d9acb3efbb7c7dc7b3e1dc85bc2c138dd3c04271e",
+  "ui.html": "8931007ed93934602fdbb76892b5f98aedb0b3f53c5d4345d1ecde586ff9b807"
+ }
+}

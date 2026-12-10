@@ -1,0 +1,15 @@
+{
+ "id": "06",
+ "name": "고객 CRM",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "5519e7af8858c97b9396a8a95b759f439d18c7176d53cae40111e9b9309d33a0",
+  "worker.mjs": "77ed78a4b963060570d900e2203ba5774d710bd335b7e44c6bd0098d20210260",
+  "ui.html": "563ae26aa465ad90399ec749df34ae4351b16a990b3cfb2198aeda340c2bcaaf"
+ }
+}

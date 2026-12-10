@@ -1,0 +1,49 @@
+{
+  "id": "22",
+  "slug": "appointments",
+  "category": "예약",
+  "name": "상담 일정",
+  "statuses": [
+    "requested",
+    "confirmed",
+    "completed"
+  ],
+  "transitions": {
+    "requested": [
+      "confirmed"
+    ],
+    "confirmed": [
+      "completed"
+    ],
+    "completed": []
+  },
+  "fields": [
+    {
+      "key": "customer",
+      "type": "email",
+      "label": "고객이메일",
+      "required": true,
+      "sample": "qa@example.com"
+    },
+    {
+      "key": "start_date",
+      "type": "date",
+      "label": "상담일",
+      "required": true,
+      "sample": "2026-12-21"
+    }
+  ],
+  "domain_requirement": "고객별 일정과 확정 처리, 일정 검색",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s22_",
+  "rag_query": "상담 일정 고객별 일정과 확정 처리, 일정 검색 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "상태별 보드와 상세 편집"
+}

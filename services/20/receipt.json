@@ -1,0 +1,15 @@
+{
+ "id": "20",
+ "name": "프로모션 코드",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "0dac106970e44425ee8bed362116ca7dd22a648ab526b8e7fb21c0df88f6b108",
+  "worker.mjs": "655f5369dd80d930e26f58a0d7b687a0fe8c21f1d80d7debc135d07ec4c6d786",
+  "ui.html": "64871299e40b2aa0bf66aec2a5ebe4dd109aa4a849215984d429b4c90bcd6f3b"
+ }
+}

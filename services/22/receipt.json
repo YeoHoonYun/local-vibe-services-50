@@ -1,0 +1,15 @@
+{
+ "id": "22",
+ "name": "상담 일정",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "167e2ec02058aaaf85a494521f1fd14940f25be9ed72f30e7ed3215822626722",
+  "worker.mjs": "456643d8b136260eb3462ea507219a4c2b70bb253f1ee8ce9f59c7f05204edb6",
+  "ui.html": "8eeef6c8fa3856baaba5b42125c538518cfdc0ead958b7b6ab44e78463118db9"
+ }
+}

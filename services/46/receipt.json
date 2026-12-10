@@ -1,0 +1,15 @@
+{
+ "id": "46",
+ "name": "프롬프트 버전",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "d759c0112f0bef7dbb526fcdacf5b4bf5e0e1373c355012e0f68525041d786ff",
+  "worker.mjs": "c40201c373b4a3470c36422cfbe15b8bbbcedaf6ff6a2f7b457aa151285e9c73",
+  "ui.html": "19cc752231230caf222616d18df4dcf7cccfd19ef0ed3933688ca46912f4fc3e"
+ }
+}

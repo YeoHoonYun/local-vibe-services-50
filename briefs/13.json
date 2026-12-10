@@ -1,0 +1,49 @@
+{
+  "id": "13",
+  "slug": "editorial",
+  "category": "콘텐츠",
+  "name": "에디토리얼 캘린더",
+  "statuses": [
+    "idea",
+    "writing",
+    "published"
+  ],
+  "transitions": {
+    "idea": [
+      "writing"
+    ],
+    "writing": [
+      "published"
+    ],
+    "published": []
+  },
+  "fields": [
+    {
+      "key": "channel",
+      "type": "text",
+      "label": "발행채널",
+      "required": true,
+      "sample": "검증 발행채널"
+    },
+    {
+      "key": "publish_date",
+      "type": "date",
+      "label": "발행일",
+      "required": true,
+      "sample": "2026-12-21"
+    }
+  ],
+  "domain_requirement": "채널별 제작 일정과 발행 관리",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s13_",
+  "rag_query": "에디토리얼 캘린더 채널별 제작 일정과 발행 관리 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "검색 목록과 상세 패널"
+}

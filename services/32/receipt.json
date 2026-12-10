@@ -1,0 +1,15 @@
+{
+ "id": "32",
+ "name": "라이선스 대장",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "5c3502fd549bda0c4bef44563775718df18c3753ae823b780505100305e70e61",
+  "worker.mjs": "d1eb5b123e5a0e08442c8c18d84e0fafd36c469f7073ea4d1f6eeb7009ece644",
+  "ui.html": "d3bdea8577f8f1406556f6640eb8a17ae0b5c253af9d47294fe91db9471e0c8e"
+ }
+}

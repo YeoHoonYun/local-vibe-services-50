@@ -1,0 +1,50 @@
+{
+  "id": "10",
+  "slug": "feedback",
+  "category": "고객",
+  "name": "피드백 보드",
+  "statuses": [
+    "new",
+    "reviewed",
+    "accepted"
+  ],
+  "transitions": {
+    "new": [
+      "reviewed"
+    ],
+    "reviewed": [
+      "accepted"
+    ],
+    "accepted": []
+  },
+  "fields": [
+    {
+      "key": "category",
+      "type": "text",
+      "label": "분류",
+      "required": true,
+      "sample": "검증 분류"
+    },
+    {
+      "key": "votes",
+      "type": "number",
+      "label": "투표수",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "기능 요청 수집과 검토, 투표 기반 우선순위",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s10_",
+  "rag_query": "피드백 보드 기능 요청 수집과 검토, 투표 기반 우선순위 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "분류형 카드와 작업 대시보드"
+}

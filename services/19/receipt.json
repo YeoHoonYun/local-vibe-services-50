@@ -1,0 +1,15 @@
+{
+ "id": "19",
+ "name": "반품 요청",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "b70e6b38cb0bea5c3385ccd78f8ba63a335c497cd7b2c92b0849b1d925fc6dd5",
+  "worker.mjs": "98cd18889cf5ff274fddf819967c92f4f036dcc71b36f0ec82feba971c76ff1c",
+  "ui.html": "b3b86b33248fb7316a7a26fdc02068e609cd65ab38d8f6a2ef1ee929cecd63e5"
+ }
+}

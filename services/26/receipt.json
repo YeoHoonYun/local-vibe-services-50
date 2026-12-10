@@ -1,0 +1,15 @@
+{
+ "id": "26",
+ "name": "장애 대응",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "c483c2d3fbc1fa785ba1a9b4115d0248f0a06ad638d85b8e771b36ca3696a825",
+  "worker.mjs": "3839d2d3132e8288016a38967aad72f66a7c639ac690b8f40f61ff6899d7902a",
+  "ui.html": "09a17f5be2d0c6b3f9050fbb4a164b7f2b19f60b44337794c337e91f14568d6c"
+ }
+}

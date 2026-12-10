@@ -1,0 +1,15 @@
+{
+ "id": "24",
+ "name": "교육 과정",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "5b84a0d8e6d4511e0e87a9ae67efd5179322c9aa7c455282db22bad3ba8779c2",
+  "worker.mjs": "c9aed94c1db85d9d72d6a8c50be9cd7feb6d5d4234c592c7f55da923296507cc",
+  "ui.html": "386dd6f70e3e331cbdb6422bdba997c09c599cf5a0edb1d74579b1e014f05393"
+ }
+}

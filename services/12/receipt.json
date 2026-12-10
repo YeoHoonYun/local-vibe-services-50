@@ -1,0 +1,15 @@
+{
+ "id": "12",
+ "name": "블로그 CMS",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "4bfe673c4521bf991d76056dc90b80c19e20e74bdbdbac91b03323f5b65018d1",
+  "worker.mjs": "cc27c69ed9b405b8c42b261546bbf48347bd45c28a019ae421a98355581126f9",
+  "ui.html": "01bf21d9d58b8c3b2fd5474265e2f6ae10d836b5d0f07d4d5a84ae7842eaf12c"
+ }
+}

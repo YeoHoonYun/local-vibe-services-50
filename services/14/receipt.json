@@ -1,0 +1,15 @@
+{
+ "id": "14",
+ "name": "디지털 자산 목록",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "f5f5689a2495f32ee64120675f539e5bc4a34b14b026faff734126abe0acdd18",
+  "worker.mjs": "774d27512b7bd923ad82401130b59a51e6d31d37731e2bc62c42f6c2537c9eb6",
+  "ui.html": "489236f5d6803b7b391bd55ae834e5bab7c0011672359c526cb521019a6bafd2"
+ }
+}

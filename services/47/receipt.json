@@ -1,0 +1,15 @@
+{
+ "id": "47",
+ "name": "모델 평가 기록",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "ee53d925c15052521f79916befe6d6f6bd4383c9f3becbb04c28b73d7a22029a",
+  "worker.mjs": "7935d3b4e032adca1ef0a9a71f4cc77311df41a5221ee64c0c513c7b760e3e43",
+  "ui.html": "7d83b46e68668933137e119333cf7ca231303c5ed1d3d5b010775f2ee9bd84a7"
+ }
+}

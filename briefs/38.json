@@ -1,0 +1,49 @@
+{
+  "id": "38",
+  "slug": "moderation",
+  "category": "커뮤니티",
+  "name": "커뮤니티 신고",
+  "statuses": [
+    "reported",
+    "reviewing",
+    "resolved"
+  ],
+  "transitions": {
+    "reported": [
+      "reviewing"
+    ],
+    "reviewing": [
+      "resolved"
+    ],
+    "resolved": []
+  },
+  "fields": [
+    {
+      "key": "target_url",
+      "type": "url",
+      "label": "대상주소",
+      "required": true,
+      "sample": "https://example.com/reference"
+    },
+    {
+      "key": "reason",
+      "type": "text",
+      "label": "신고사유",
+      "required": true,
+      "sample": "검증 신고사유"
+    }
+  ],
+  "domain_requirement": "신고 접수와 검토, 조치 기록",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s38_",
+  "rag_query": "커뮤니티 신고 신고 접수와 검토, 조치 기록 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "검색 목록과 상세 패널"
+}

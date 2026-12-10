@@ -1,0 +1,15 @@
+{
+ "id": "18",
+ "name": "구매 발주",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "53d20fa74ba6e96df2ba833c8dcac1562d3915dc53ecff230af3ea8d5ae0d363",
+  "worker.mjs": "444b53f32cebb68f0194e67ff988bcc2bf502afb98ab0d3970ebdf5a44e0dfbf",
+  "ui.html": "f6cfd46bfa9e4c0f22c7a97f719240c87613695485183d5d5676fa62e16782d5"
+ }
+}

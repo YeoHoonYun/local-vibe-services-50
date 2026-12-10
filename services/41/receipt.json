@@ -1,0 +1,15 @@
+{
+ "id": "41",
+ "name": "북마크 수집",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "cedd7a0f1e01e38bad9147d807af943889b735a329f11b027b05b58d87020778",
+  "worker.mjs": "86fd95507a4e73342a680d1d4f73e5e46a23325dd0a4d912b2878d7438c417db",
+  "ui.html": "082579e35673c8853ec8e1b200de3f22c7e2a8976f2229b3a38cbe8d186c4b88"
+ }
+}

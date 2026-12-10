@@ -1,0 +1,49 @@
+{
+  "id": "36",
+  "slug": "members",
+  "category": "커뮤니티",
+  "name": "멤버 디렉터리",
+  "statuses": [
+    "invited",
+    "active",
+    "inactive"
+  ],
+  "transitions": {
+    "invited": [
+      "active"
+    ],
+    "active": [
+      "inactive"
+    ],
+    "inactive": []
+  },
+  "fields": [
+    {
+      "key": "email",
+      "type": "email",
+      "label": "이메일",
+      "required": true,
+      "sample": "qa@example.com"
+    },
+    {
+      "key": "role",
+      "type": "text",
+      "label": "역할",
+      "required": true,
+      "sample": "검증 역할"
+    }
+  ],
+  "domain_requirement": "멤버 연락처와 활성 상태, 역할별 검색",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s36_",
+  "rag_query": "멤버 디렉터리 멤버 연락처와 활성 상태, 역할별 검색 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "업무 테이블과 지표 대시보드"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "08",
+  "slug": "sales",
+  "category": "고객",
+  "name": "영업 파이프라인",
+  "statuses": [
+    "new",
+    "negotiating",
+    "won"
+  ],
+  "transitions": {
+    "new": [
+      "negotiating"
+    ],
+    "negotiating": [
+      "won"
+    ],
+    "won": []
+  },
+  "fields": [
+    {
+      "key": "company",
+      "type": "text",
+      "label": "회사명",
+      "required": true,
+      "sample": "검증 회사명"
+    },
+    {
+      "key": "amount",
+      "type": "number",
+      "label": "거래금액",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "협상 단계와 예상 매출, 수주 전환",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s08_",
+  "rag_query": "영업 파이프라인 협상 단계와 예상 매출, 수주 전환 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "검색 목록과 상세 패널"
+}

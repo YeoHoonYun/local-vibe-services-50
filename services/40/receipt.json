@@ -1,0 +1,15 @@
+{
+ "id": "40",
+ "name": "학습 진도",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "63c449b789b36eb812bd5daa43746001579dd56b81f638a22646a91fc11405ca",
+  "worker.mjs": "c7713dbd34ba7d15a03063acd8484dab1ceb35c652a948080f83f47de073d3a8",
+  "ui.html": "c0f1c4288ea2196e61263fcfd53277f590648b6b2357a4bf4a466b18c21f164c"
+ }
+}

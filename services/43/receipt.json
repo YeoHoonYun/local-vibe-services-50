@@ -1,0 +1,15 @@
+{
+ "id": "43",
+ "name": "실험 추적",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "a1aab37d9e76fc98792bc9ce3040dd788bd1b6128c0ca92e14da7a9143968362",
+  "worker.mjs": "193a42e45bfc11cf7f72f04eb6a87c6f690b170be65091be2f8c892568c454b8",
+  "ui.html": "967ca57a953a03e96ff0d87ad7e3503c87d510e392d921734711ffdd0fdc385f"
+ }
+}

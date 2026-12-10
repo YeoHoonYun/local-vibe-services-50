@@ -1,0 +1,50 @@
+{
+  "id": "25",
+  "slug": "rentals",
+  "category": "예약",
+  "name": "시설 대여",
+  "statuses": [
+    "requested",
+    "approved",
+    "returned"
+  ],
+  "transitions": {
+    "requested": [
+      "approved"
+    ],
+    "approved": [
+      "returned"
+    ],
+    "returned": []
+  },
+  "fields": [
+    {
+      "key": "equipment",
+      "type": "text",
+      "label": "장비명",
+      "required": true,
+      "sample": "검증 장비명"
+    },
+    {
+      "key": "quantity",
+      "type": "number",
+      "label": "대여수량",
+      "required": true,
+      "min": 1,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "장비 대여 승인과 반납 이력, 수량 집계",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s25_",
+  "rag_query": "시설 대여 장비 대여 승인과 반납 이력, 수량 집계 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "분류형 카드와 작업 대시보드"
+}

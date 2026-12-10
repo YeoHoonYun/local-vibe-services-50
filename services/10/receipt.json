@@ -1,0 +1,15 @@
+{
+ "id": "10",
+ "name": "피드백 보드",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "523193c770e2fa5dd40d9f5a4aad28cbedcd45d0d9e6759bdded072714b61d90",
+  "worker.mjs": "1aa462691228944e5975f9d11202bbf159dd640aa8681fd8f27c423d728152d5",
+  "ui.html": "3864240691416582bd1d6710a2f4658392166c0c20b5246fd9779022f81cc946"
+ }
+}

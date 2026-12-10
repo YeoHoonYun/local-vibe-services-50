@@ -1,0 +1,15 @@
+{
+ "id": "37",
+ "name": "토론 보드",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "bba2486f44cf37bee5c872c8a914d4e810490e800fbefbb90110b6d33791e6b4",
+  "worker.mjs": "396dccc0fa0128a21a33e238e158bb0a26a9ea2b4e6a3aa987d01dd93c5c6d01",
+  "ui.html": "5a610428951da55a21c4fb84da71b52f4ee50b1dab27657983cce8a778d1af79"
+ }
+}

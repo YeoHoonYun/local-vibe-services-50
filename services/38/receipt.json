@@ -1,0 +1,15 @@
+{
+ "id": "38",
+ "name": "커뮤니티 신고",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "598c512b26a038ee646327415cded7452bffa00e8b8632ced1d55eee7fcae9fc",
+  "worker.mjs": "f9b5441fc824e9983d70704c3cff39ed8826a21df7a8a929ee2d3949b373701b",
+  "ui.html": "c2277c10dc9a8db892d5087baeb1afa03cbdff92cf3363394be0be2c8d2de44e"
+ }
+}

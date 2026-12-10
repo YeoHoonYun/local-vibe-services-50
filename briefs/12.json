@@ -1,0 +1,51 @@
+{
+  "id": "12",
+  "slug": "blog-cms",
+  "category": "콘텐츠",
+  "name": "블로그 CMS",
+  "statuses": [
+    "draft",
+    "scheduled",
+    "published"
+  ],
+  "transitions": {
+    "draft": [
+      "scheduled"
+    ],
+    "scheduled": [
+      "published"
+    ],
+    "published": []
+  },
+  "fields": [
+    {
+      "key": "slug",
+      "type": "text",
+      "label": "글주소",
+      "required": true,
+      "sample": "검증 글주소"
+    },
+    {
+      "key": "body",
+      "type": "text",
+      "label": "본문",
+      "required": true,
+      "sample": "검증 본문"
+    }
+  ],
+  "domain_requirement": "글 작성과 발행 상태, 콘텐츠 검색",
+  "unique_fields": [
+    "slug"
+  ],
+  "computed": null,
+  "table_prefix": "s12_",
+  "rag_query": "블로그 CMS 글 작성과 발행 상태, 콘텐츠 검색 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "상태별 보드와 상세 편집"
+}

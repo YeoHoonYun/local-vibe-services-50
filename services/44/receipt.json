@@ -1,0 +1,15 @@
+{
+ "id": "44",
+ "name": "품질 점검",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "842d36f45c1a5c2f5bac5c1c9e63d88ad1c66a440aa6c6c5c5b3a169f91c8c02",
+  "worker.mjs": "7a5d5322e97e2278f10e351e020749ad1bf98f66724e7a68b10cf0e522e9c3ec",
+  "ui.html": "0edcca938f7ba974d49ae8cd5efc8c6b76b5083d2a4eb7b20bd0459dffc68da6"
+ }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "23",
+  "slug": "events",
+  "category": "예약",
+  "name": "이벤트 운영",
+  "statuses": [
+    "draft",
+    "open",
+    "completed"
+  ],
+  "transitions": {
+    "draft": [
+      "open"
+    ],
+    "open": [
+      "completed"
+    ],
+    "completed": []
+  },
+  "fields": [
+    {
+      "key": "location",
+      "type": "text",
+      "label": "장소",
+      "required": true,
+      "sample": "검증 장소"
+    },
+    {
+      "key": "capacity",
+      "type": "number",
+      "label": "정원",
+      "required": true,
+      "min": 1,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "이벤트 정원과 장소, 모집 상태 관리",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s23_",
+  "rag_query": "이벤트 운영 이벤트 정원과 장소, 모집 상태 관리 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "검색 목록과 상세 패널"
+}

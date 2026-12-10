@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실험 추적 시스템</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --error: #ef4444;
+            --success: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        h1#app-title {
+            grid-column: 1 / -1;
+            margin: 0 0 20px 0;
+            font-size: 1.8rem;
+        }
+
+        .panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        #summary {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .summary-item {
+            background: #eff6ff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #dbeafe;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        input, select, textarea {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        button:hover { background: #f1f5f9; }
+        
+        button#save-item {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+        }
+        button#save-item:hover { background: var(--primary-hover); }
+
+        #items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item-card {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #fff;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .item-meta {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        #feedback {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 6px;
+            color: white;
+            display: none;
+            z-index: 1000;
+        }
+
+        .export-btn {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="app-title">실험 추적 시스템</h1>
+    
+    <div id="summary" class="panel">로딩 중...</div>
+
+    <div class="container">
+        <main>
+            <div class="controls">
+                <div class="input-group">
+                    <label for="search-input">검색</label>
+                    <input type="text" id="search-input" placeholder="제목 검색...">
+                </div>
+                <div class="input-group">
+                    <label for="status-filter">상태 필터</label>
+                    <select id="status-filter">
+                        <option value="">전체</option>
+                        <option value="planned">계획됨 (planned)</option>
+                        <option value="running">진행중 (running)</option>
+                        <option value="finished">완료됨 (finished)</option>
+                    </select>
+                </div>
+                <button class="export-btn" id="export-csv">CSV 내보내기</button>
+            </div>
+
+            <div id="items-list"></div>
+        </main>
+
+        <aside>
+            <div class="panel">
+                <h2 style="margin-top:0; font-size: 1.2rem;">실험 등록/수정</h2>
+                <form id="item-form">
+                    <input type="hidden" id="item-id">
+                    <div class="input-group" style="margin-bottom:15px">
+                        <label for="title">제목</label>
+                        <input type="text" name="title" id="title" required maxlength="100">
+                    </div>
+                    <div class="input-group" style="margin-bottom:15px">
+                        <label for="hypothesis">가설</label>
+                        <textarea name="hypothesis" id="hypothesis" required></textarea>
+                    </div>
+                    <div class="input-group" style="margin-bottom:15px">
+                        <label for="score">평가지표</label>
+                        <input type="number" name="score" id="score" required min="0">
+                    </div>
+                    <button type="submit" id="save-item">저장하기</button>
+                    <button type="button" id="cancel-edit" style="width:100%; margin-top:8px; display:none;">취소</button>
+                </form>
+            </div>
+        </aside>
+    </div>
+
+    <p id="feedback" role="status"></p>
+
+    <script>
+        const state = {
+            items: [],
+            editingId: null
+        };
+
+        const elements = {
+            form: document.getElementById('item-form'),
+            list: document.getElementById('items-list'),
+            summary: document.getElementById('summary'),
+            search: document.getElementById('search-input'),
+            filter: document.getElementById('status-filter'),
+            feedback: document.getElementById('feedback'),
+            cancelBtn: document.getElementById('cancel-edit'),
+            exportBtn: document.getElementById('export-csv')
+        };
+
+        async function api(path, method = 'GET', body = null) {
+            const options = {
+                method,
+                headers: { 'Content-Type': 'application/json' }
+            };
+            if (body) options.body = JSON.stringify(body);
+            
+            const res = await fetch(`api${path}`, options);
+            if (res.status === 401) {
+                showFeedback('인증 오류가 발생했습니다.', 'error');
+                throw new Error('Unauthorized');
+            }
+            if (!res.ok) {
+                const err = await res.json();
+                throw new Error(err.error || 'API 오류');
+            }
+            return res.status === 204 ? null : res.json();
+        }
+
+        function showFeedback(msg, type = 'success') {
+            elements.feedback.textContent = msg;
+            elements.feedback.style.backgroundColor = type === 'success' ? 'var(--success)' : 'var(--error)';
+            elements.feedback.style.display = 'block';
+            setTimeout(() => elements.feedback.style.display = 'none', 3000);
+        }
+
+        async function loadData() {
+            try {
+                const q = elements.search.value;
+                const status = elements.filter.value;
+                const { items, total } = await api(`/items?q=${encodeURIComponent(q)}&status=${status}`);
+                state.items = items;
+                renderList();
+                updateSummary();
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function updateSummary() {
+            try {
+                const data = await api('/summary');
+                const statusHtml = Object.entries(data.by_status)
+                    .map(([s, c]) => `<span class="summary-item">${s}: ${c}건</span>`).join('');
+                const scoreSum = data.numeric_totals.score || 0;
+                elements.summary.innerHTML = `${statusHtml} <span class="summary-item">평가지표 합계: ${scoreSum}</span>`;
+            } catch (e) {
+                elements.summary.textContent = '요약 정보를 불러올 수 없습니다.';
+            }
+        }
+
+        function renderList() {
+            elements.list.innerHTML = '';
+            if (state.items.length === 0) {
+                elements.list.innerHTML = '<p style="text-align:center; color:var(--text-muted)">데이터가 없습니다.</p>';
+                return;
+            }
+
+            state.items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.dataset.recordId = item.id;
+
+                const header = document.createElement('div');
+                header.className = 'item-header';
+                
+                const title = document.createElement('div');
+                title.className = 'item-title';
+                title.textContent = item.title;
+
+                const status = document.createElement('div');
+                status.className = 'item-meta';
+                status.textContent = `상태: ${item.status}`;
+
+                header.appendChild(title);
+                header.appendChild(status);
+
+                const body = document.createElement('div');
+                body.className = 'item-meta';
+                body.textContent = `가설: ${item.data.hypothesis} | 지표: ${item.data.score}`;
+
+                const actions = document.createElement('div');
+                actions.className = 'item-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.textContent = '수정';
+                editBtn.dataset.action = 'edit';
+                editBtn.onclick = () => editItem(item);
+
+                const delBtn = document.createElement('button');
+                delBtn.textContent = '삭제';
+                delBtn.dataset.action = 'delete';
+                delBtn.style.color = 'var(--error)';
+                delBtn.onclick = () => deleteItem(item.id);
+
+                const transSelect = document.createElement('select');
+                transSelect.dataset.action = 'transition';
+                transSelect.style.width = 'auto';
+                
+                const transitions = {
+                    'planned': ['running'],
+                    'running': ['finished'],
+                    'finished': []
+                };
+                const available = transitions[item.status] || [];
+                
+                transSelect.innerHTML = '<option value="">상태 변경</option>' + 
+                    available.map(s => `<option value="${s}">${s}</option>`).join('');
+                
+                transSelect.onchange = async (e) => {
+                    if (!e.target.value) return;
+                    try {
+                        await api(`/items/${item.id}/transition`, 'POST', { status: e.target.value });
+                        showFeedback('상태가 변경되었습니다.');
+                        loadData();
+                    } catch (err) {
+                        showFeedback(err.message, 'error');
+                    }
+                    e.target.value = '';
+                };
+
+                actions.appendChild(editBtn);
+                actions.appendChild(delBtn);
+                actions.appendChild(transSelect);
+
+                card.appendChild(header);
+                card.appendChild(body);
+                card.appendChild(actions);
+                elements.list.appendChild(card);
+            });
+        }
+
+        function editItem(item) {
+            state.editingId = item.id;
+            document.getElementById('item-id').value = item.id;
+            document.getElementById('title').value = item.title;
+            document.getElementById('hypothesis').value = item.data.hypothesis;
+            document.getElementById('score').value = item.data.score;
+            elements.cancelBtn.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function deleteItem(id) {
+            if (!confirm('정말 삭제하시겠습니까?')) return;
+            try {
+                await api(`/items/${id}`, 'DELETE');
+                showFeedback('삭제되었습니다.');
+                loadData();
+            } catch (e) {
+                showFeedback(e.message, 'error');
+            }
+        }
+
+        elements.form.onsubmit = async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('item-id').value;
+            const payload = {
+                title: document.getElementById('title').value,
+                data: {
+                    hypothesis: document.getElementById('hypothesis').value,
+                    score: parseFloat(document.getElementById('score').value)
+                }
+            };
+
+            try {
+                if (id) {
+                    await api(`/items/${id}`, 'PATCH', payload);
+                    showFeedback('수정되었습니다.');
+                } else {
+                    await api('/items', 'POST', payload);
+                    showFeedback('등록되었습니다.');
+                }
+                resetForm();
+                loadData();
+            } catch (err) {
+                showFeedback(err.message, 'error');
+            }
+        };
+
+        function resetForm() {
+            state.editingId = null;
+            elements.form.reset();
+            document.getElementById('item-id').value = '';
+            elements.cancelBtn.style.display = 'none';
+        }
+
+        elements.cancelBtn.onclick = resetForm;
+        elements.search.oninput = loadData;
+        elements.filter.onchange = loadData;
+        elements.exportBtn.onclick = () => {
+            window.location.href = 'api/export.csv';
+        };
+
+        // Initial load
+        loadData();
+    </script>
+</body>
+</html>

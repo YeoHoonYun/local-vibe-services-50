@@ -1,0 +1,15 @@
+{
+ "id": "34",
+ "name": "계약 대장",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "03e428cd823a0ab4a6bded33a9185f36ee8b0070615f678dfa35d44d588cfd93",
+  "worker.mjs": "6c7da5c8ec3fc9dcb2f2ae3ffd6760b1b86cdb5b27f8601512785007ec3d3100",
+  "ui.html": "19fe27770aaf58067a06ef624b821e6537e91c51afe692848bbc4b14bc65bf41"
+ }
+}

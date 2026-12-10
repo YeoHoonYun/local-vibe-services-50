@@ -1,0 +1,15 @@
+{
+ "id": "29",
+ "name": "상태 공지",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "3148d5f4f2bd17a53620a4eb30232ff16c1630cfd43b0a14a80919fd374519e5",
+  "worker.mjs": "aad4454a1c4e28141e746a20a138af55e3af7e52d46bc83ffe41a2dbe417c075",
+  "ui.html": "8941d56b1799d1524b46786935188e7a1513531106fe43b1a2651d379788ccb0"
+ }
+}

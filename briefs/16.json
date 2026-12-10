@@ -1,0 +1,52 @@
+{
+  "id": "16",
+  "slug": "inventory",
+  "category": "커머스",
+  "name": "상품 재고",
+  "statuses": [
+    "active",
+    "low_stock",
+    "archived"
+  ],
+  "transitions": {
+    "active": [
+      "low_stock"
+    ],
+    "low_stock": [
+      "archived"
+    ],
+    "archived": []
+  },
+  "fields": [
+    {
+      "key": "sku",
+      "type": "text",
+      "label": "상품코드",
+      "required": true,
+      "sample": "검증 상품코드"
+    },
+    {
+      "key": "quantity",
+      "type": "number",
+      "label": "재고수량",
+      "required": true,
+      "min": 1,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "상품코드 중복 방지와 수량, 재고 부족 관리",
+  "unique_fields": [
+    "sku"
+  ],
+  "computed": null,
+  "table_prefix": "s16_",
+  "rag_query": "상품 재고 상품코드 중복 방지와 수량, 재고 부족 관리 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "업무 테이블과 지표 대시보드"
+}

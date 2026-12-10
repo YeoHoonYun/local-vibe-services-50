@@ -1,0 +1,51 @@
+{
+  "id": "02",
+  "slug": "issues",
+  "category": "업무",
+  "name": "이슈 트래커",
+  "statuses": [
+    "open",
+    "triaged",
+    "resolved"
+  ],
+  "transitions": {
+    "open": [
+      "triaged"
+    ],
+    "triaged": [
+      "resolved"
+    ],
+    "resolved": []
+  },
+  "fields": [
+    {
+      "key": "severity",
+      "type": "number",
+      "label": "심각도",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "sample": 3
+    },
+    {
+      "key": "component",
+      "type": "text",
+      "label": "구성요소",
+      "required": true,
+      "sample": "검증 구성요소"
+    }
+  ],
+  "domain_requirement": "심각도별 이슈 분류와 재현 정보, 해결 추적",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s02_",
+  "rag_query": "이슈 트래커 심각도별 이슈 분류와 재현 정보, 해결 추적 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "상태별 보드와 상세 편집"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "06",
+  "slug": "customers",
+  "category": "고객",
+  "name": "고객 CRM",
+  "statuses": [
+    "lead",
+    "qualified",
+    "customer"
+  ],
+  "transitions": {
+    "lead": [
+      "qualified"
+    ],
+    "qualified": [
+      "customer"
+    ],
+    "customer": []
+  },
+  "fields": [
+    {
+      "key": "email",
+      "type": "email",
+      "label": "이메일",
+      "required": true,
+      "sample": "qa@example.com"
+    },
+    {
+      "key": "value",
+      "type": "number",
+      "label": "예상거래액",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "고객 단계 전환과 거래 규모 집계",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s06_",
+  "rag_query": "고객 CRM 고객 단계 전환과 거래 규모 집계 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "업무 테이블과 지표 대시보드"
+}

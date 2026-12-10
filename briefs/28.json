@@ -1,0 +1,49 @@
+{
+  "id": "28",
+  "slug": "releases",
+  "category": "운영",
+  "name": "릴리스 관리",
+  "statuses": [
+    "planned",
+    "testing",
+    "released"
+  ],
+  "transitions": {
+    "planned": [
+      "testing"
+    ],
+    "testing": [
+      "released"
+    ],
+    "released": []
+  },
+  "fields": [
+    {
+      "key": "version",
+      "type": "text",
+      "label": "버전",
+      "required": true,
+      "sample": "검증 버전"
+    },
+    {
+      "key": "repository",
+      "type": "url",
+      "label": "저장소주소",
+      "required": true,
+      "sample": "https://example.com/reference"
+    }
+  ],
+  "domain_requirement": "버전별 테스트와 출시 이력",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s28_",
+  "rag_query": "릴리스 관리 버전별 테스트와 출시 이력 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "검색 목록과 상세 패널"
+}

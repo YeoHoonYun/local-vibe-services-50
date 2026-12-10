@@ -1,0 +1,15 @@
+{
+ "id": "21",
+ "name": "회의실 예약",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "4c8424848d4445cfb2b3381d6cbad92dee770c755446aa680e2a2be52b9531c6",
+  "worker.mjs": "e77c7f45a5c88071ed0da84241e51f4b23127287a4055c0bd72a7bc9982b0c0c",
+  "ui.html": "ac10fae7264d6dd31e0a56e9dc54ccca3f6f269bf1697bf8d03813d2f98bb754"
+ }
+}

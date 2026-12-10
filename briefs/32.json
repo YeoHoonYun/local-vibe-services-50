@@ -1,0 +1,50 @@
+{
+  "id": "32",
+  "slug": "licenses",
+  "category": "자산",
+  "name": "라이선스 대장",
+  "statuses": [
+    "requested",
+    "active",
+    "expired"
+  ],
+  "transitions": {
+    "requested": [
+      "active"
+    ],
+    "active": [
+      "expired"
+    ],
+    "expired": []
+  },
+  "fields": [
+    {
+      "key": "vendor",
+      "type": "text",
+      "label": "공급사",
+      "required": true,
+      "sample": "검증 공급사"
+    },
+    {
+      "key": "seats",
+      "type": "number",
+      "label": "좌석수",
+      "required": true,
+      "min": 1,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "소프트웨어 공급사와 사용 좌석, 갱신 상태",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s32_",
+  "rag_query": "라이선스 대장 소프트웨어 공급사와 사용 좌석, 갱신 상태 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "상태별 보드와 상세 편집"
+}

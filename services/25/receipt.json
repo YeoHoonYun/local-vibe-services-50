@@ -1,0 +1,15 @@
+{
+ "id": "25",
+ "name": "시설 대여",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "4788f2959570bafc6606d02006abba8a8eaa8f32e942ebb8da008e9996db5ecf",
+  "worker.mjs": "3dfdc472700907de7301da8a167575aaf7dbc773a958a2396c468862f4e34129",
+  "ui.html": "019665783e2c2e53a8889742f70a79f3b87765724de29e11c6c7bf69af1c52db"
+ }
+}

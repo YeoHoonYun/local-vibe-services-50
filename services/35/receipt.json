@@ -1,0 +1,15 @@
+{
+ "id": "35",
+ "name": "비용 신청",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "8a1f822070da35e7dc85d0730c6a4fd45a6cc2ef5c90f62a9bdf39a89972bbb0",
+  "worker.mjs": "a15c626129b4e53f2dd426bf3b3be9c9a80faf7897eafe852f2bc23ceb2cfdb2",
+  "ui.html": "192019758edb4b0c013fe5f6d21e9c685f33943c5ed06adc14f35e6251f2986d"
+ }
+}

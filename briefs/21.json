@@ -1,0 +1,49 @@
+{
+  "id": "21",
+  "slug": "rooms",
+  "category": "예약",
+  "name": "회의실 예약",
+  "statuses": [
+    "requested",
+    "confirmed",
+    "completed"
+  ],
+  "transitions": {
+    "requested": [
+      "confirmed"
+    ],
+    "confirmed": [
+      "completed"
+    ],
+    "completed": []
+  },
+  "fields": [
+    {
+      "key": "resource",
+      "type": "text",
+      "label": "회의실",
+      "required": true,
+      "sample": "검증 회의실"
+    },
+    {
+      "key": "start_date",
+      "type": "date",
+      "label": "시작일",
+      "required": true,
+      "sample": "2026-12-21"
+    }
+  ],
+  "domain_requirement": "회의실과 예약일 관리, 예약 승인 이력",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s21_",
+  "rag_query": "회의실 예약 회의실과 예약일 관리, 예약 승인 이력 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "업무 테이블과 지표 대시보드"
+}

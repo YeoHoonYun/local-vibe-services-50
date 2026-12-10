@@ -1,0 +1,15 @@
+{
+ "id": "03",
+ "name": "제품 로드맵",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "007145005a814b047fbdff4d7f4757b8cf83f26075bc4be41949a1c81b8971e1",
+  "worker.mjs": "0ebfa2dd6fe9f1d1476525ce730767e650dde5732acab7a5269365aaa28b2999",
+  "ui.html": "0031db8ea8a1c5f3c1d496e4eabdb22757431cf302601727d0499f415d857d14"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "11",
+ "name": "문서 위키",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "19e645e00513dc3aa122ffa2d9d8b19aeeb251ceca817bd11d56d357b1d7df1d",
+  "worker.mjs": "3c0e61253b59446562858d77ced50944de661bcab0fe5904af59a3a2a6ec120a",
+  "ui.html": "17165037898132f0fac4eeed26722e7890c16f5099b31d3df8a6e289cddb27ed"
+ }
+}

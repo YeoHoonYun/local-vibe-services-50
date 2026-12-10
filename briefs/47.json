@@ -1,0 +1,50 @@
+{
+  "id": "47",
+  "slug": "evaluations",
+  "category": "개발",
+  "name": "모델 평가 기록",
+  "statuses": [
+    "planned",
+    "running",
+    "finished"
+  ],
+  "transitions": {
+    "planned": [
+      "running"
+    ],
+    "running": [
+      "finished"
+    ],
+    "finished": []
+  },
+  "fields": [
+    {
+      "key": "model",
+      "type": "text",
+      "label": "모델명",
+      "required": true,
+      "sample": "검증 모델명"
+    },
+    {
+      "key": "score",
+      "type": "number",
+      "label": "점수",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "실제 모델 호출 없이 평가 기록과 점수 비교",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s47_",
+  "rag_query": "모델 평가 기록 실제 모델 호출 없이 평가 기록과 점수 비교 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "상태별 보드와 상세 편집"
+}

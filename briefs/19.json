@@ -1,0 +1,50 @@
+{
+  "id": "19",
+  "slug": "returns",
+  "category": "커머스",
+  "name": "반품 요청",
+  "statuses": [
+    "requested",
+    "approved",
+    "completed"
+  ],
+  "transitions": {
+    "requested": [
+      "approved"
+    ],
+    "approved": [
+      "completed"
+    ],
+    "completed": []
+  },
+  "fields": [
+    {
+      "key": "order_ref",
+      "type": "text",
+      "label": "주문번호",
+      "required": true,
+      "sample": "검증 주문번호"
+    },
+    {
+      "key": "refund_amount",
+      "type": "number",
+      "label": "환불예정액",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "반품 승인과 처리 기록, 실제 결제 없이 환불 예정 집계",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s19_",
+  "rag_query": "반품 요청 반품 승인과 처리 기록, 실제 결제 없이 환불 예정 집계 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "타임라인과 작업 폼"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "39",
+  "slug": "attendees",
+  "category": "커뮤니티",
+  "name": "이벤트 참가자",
+  "statuses": [
+    "registered",
+    "confirmed",
+    "attended"
+  ],
+  "transitions": {
+    "registered": [
+      "confirmed"
+    ],
+    "confirmed": [
+      "attended"
+    ],
+    "attended": []
+  },
+  "fields": [
+    {
+      "key": "email",
+      "type": "email",
+      "label": "참가이메일",
+      "required": true,
+      "sample": "qa@example.com"
+    },
+    {
+      "key": "event",
+      "type": "text",
+      "label": "이벤트명",
+      "required": true,
+      "sample": "검증 이벤트명"
+    }
+  ],
+  "domain_requirement": "참가 신청과 확정, 출석 상태 관리",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s39_",
+  "rag_query": "이벤트 참가자 참가 신청과 확정, 출석 상태 관리 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "타임라인과 작업 폼"
+}

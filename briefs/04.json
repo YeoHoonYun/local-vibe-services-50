@@ -1,0 +1,49 @@
+{
+  "id": "04",
+  "slug": "meeting-actions",
+  "category": "업무",
+  "name": "회의 액션",
+  "statuses": [
+    "assigned",
+    "doing",
+    "done"
+  ],
+  "transitions": {
+    "assigned": [
+      "doing"
+    ],
+    "doing": [
+      "done"
+    ],
+    "done": []
+  },
+  "fields": [
+    {
+      "key": "assignee",
+      "type": "text",
+      "label": "담당자",
+      "required": true,
+      "sample": "검증 담당자"
+    },
+    {
+      "key": "due_date",
+      "type": "date",
+      "label": "기한",
+      "required": true,
+      "sample": "2026-12-21"
+    }
+  ],
+  "domain_requirement": "회의 후속 조치와 담당자별 완료 관리",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s04_",
+  "rag_query": "회의 액션 회의 후속 조치와 담당자별 완료 관리 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "타임라인과 작업 폼"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "45",
+  "slug": "api-catalog",
+  "category": "데이터",
+  "name": "API 목록",
+  "statuses": [
+    "draft",
+    "reviewed",
+    "published"
+  ],
+  "transitions": {
+    "draft": [
+      "reviewed"
+    ],
+    "reviewed": [
+      "published"
+    ],
+    "published": []
+  },
+  "fields": [
+    {
+      "key": "endpoint",
+      "type": "url",
+      "label": "API주소",
+      "required": true,
+      "sample": "https://example.com/reference"
+    },
+    {
+      "key": "method",
+      "type": "text",
+      "label": "HTTP메서드",
+      "required": true,
+      "sample": "검증 HTTP메서드"
+    }
+  ],
+  "domain_requirement": "API 문서 목록과 검토, 주소·메서드 검색",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s45_",
+  "rag_query": "API 목록 API 문서 목록과 검토, 주소·메서드 검색 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "분류형 카드와 작업 대시보드"
+}

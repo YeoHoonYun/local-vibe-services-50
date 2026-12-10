@@ -1,0 +1,15 @@
+{
+ "id": "07",
+ "name": "상담 티켓",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "f9a866f0cc37d034601258295146f124cd7493f7f2a25c1fb67d98af0c075ec9",
+  "worker.mjs": "c8bf662b91d7c89207189bcfce2a149aedde6d923939e659112d9e38ca10544d",
+  "ui.html": "d1e9f595fa07e3bf0ffb5ec3934477307c4b8d6c9779bc0926998c2bc1987379"
+ }
+}

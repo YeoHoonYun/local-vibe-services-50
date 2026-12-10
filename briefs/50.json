@@ -1,0 +1,50 @@
+{
+  "id": "50",
+  "slug": "acceptance-tests",
+  "category": "개발",
+  "name": "인수 테스트 관리",
+  "statuses": [
+    "draft",
+    "running",
+    "passed"
+  ],
+  "transitions": {
+    "draft": [
+      "running"
+    ],
+    "running": [
+      "passed"
+    ],
+    "passed": []
+  },
+  "fields": [
+    {
+      "key": "scenario",
+      "type": "text",
+      "label": "테스트시나리오",
+      "required": true,
+      "sample": "검증 테스트시나리오"
+    },
+    {
+      "key": "assertion_count",
+      "type": "number",
+      "label": "검증수",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "인수 시나리오와 실행 상태, 검증 항목 수 집계",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s50_",
+  "rag_query": "인수 테스트 관리 인수 시나리오와 실행 상태, 검증 항목 수 집계 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "분류형 카드와 작업 대시보드"
+}

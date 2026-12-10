@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장애 대응 관리 시스템</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            font-size: 16px;
+            padding: 20px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h1#app-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            text-align: center;
+        }
+
+        #summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .summary-card .label { font-size: 0.875rem; color: var(--text-muted); }
+        .summary-card .value { font-size: 1.25rem; font-weight: bold; }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-end;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            max-width: 100%;
+        }
+
+        form#item-form {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .form-full { grid-column: 1 / -1; }
+
+        button {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        button#save-item {
+            background: var(--primary);
+            color: white;
+            border: none;
+            height: 42px;
+        }
+
+        button#save-item:hover { background: var(--primary-hover); }
+
+        #feedback[role="status"] {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .items-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th { background: #f1f5f9; font-size: 0.875rem; }
+
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .status-detected { background: #fee2e2; color: #991b1b; }
+        .status-investigating { background: #fef3c7; color: #92400e; }
+        .status-resolved { background: #dcfce7; color: #166534; }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-edit { background: #f1f5f9; }
+        .btn-delete { background: #fee2e2; color: var(--danger); }
+
+        .export-btn {
+            margin-bottom: 1rem;
+            background: #fff;
+            display: block;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="app-title">🚨 장애 대응 관리</h1>
+
+        <div id="summary"></div>
+
+        <form id="item-form">
+            <input type="hidden" id="item-id" name="id">
+            <div class="field-group">
+                <label for="title">장애 제목</label>
+                <input type="text" id="title" name="title" required minlength="1" maxlength="100">
+            </div>
+            <div class="field-group">
+                <label for="service">대상서비스</label>
+                <input type="text" id="service" name="service" required>
+            </div>
+            <div class="field-group">
+                <label for="severity">심각도 (0-5)</label>
+                <input type="number" id="severity" name="severity" required min="0" max="5">
+            </div>
+            <button type="submit" id="save-item">저장하기</button>
+        </form>
+
+        <div class="controls">
+            <div class="field-group">
+                <label for="search-input">검색</label>
+                <input type="text" id="search-input" placeholder="제목 검색...">
+            </div>
+            <div class="field-group">
+                <label for="status-filter">상태 필터</label>
+                <select id="status-filter">
+                    <option value="">전체</option>
+                    <option value="detected">Detected</option>
+                    <option value="investigating">Investigating</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="export-btn" id="export-csv">CSV 내보내기</button>
+        
+        <p id="feedback" role="status"></p>
+
+        <div class="items-container">
+            <table id="items-table">
+                <thead>
+                    <tr>
+                        <th>제목</th>
+                        <th>서비스</th>
+                        <th>심각도</th>
+                        <th>상태</th>
+                        <th>작업</th>
+                    </tr>
+                </thead>
+                <tbody id="items-list"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            items: [],
+            loading: false
+        };
+
+        const elements = {
+            form: document.getElementById('item-form'),
+            list: document.getElementById('items-list'),
+            summary: document.getElementById('summary'),
+            feedback: document.getElementById('feedback'),
+            search: document.getElementById('search-input'),
+            filter: document.getElementById('status-filter'),
+            export: document.getElementById('export-csv')
+        };
+
+        async function api(path, options = {}) {
+            const res = await fetch(path, options);
+            if (res.status === 401) {
+                showFeedback('인증 오류가 발생했습니다.', 'danger');
+                throw new Error('Unauthorized');
+            }
+            if (!res.ok) {
+                const err = await res.json();
+                throw new Error(err.error || 'API Error');
+            }
+            return res.status === 204 ? null : res.json();
+        }
+
+        function showFeedback(msg, type = 'info') {
+            elements.feedback.textContent = msg;
+            elements.feedback.style.display = 'block';
+            elements.feedback.style.backgroundColor = type === 'danger' ? '#fee2e2' : '#dcfce7';
+            elements.feedback.style.color = type === 'danger' ? '#991b1b' : '#166534';
+            setTimeout(() => elements.feedback.style.display = 'none', 3000);
+        }
+
+        async function loadData() {
+            try {
+                const q = elements.search.value;
+                const status = elements.filter.value;
+                const data = await api(`api/items?q=${encodeURIComponent(q)}&status=${status}`);
+                state.items = data.items;
+                renderItems();
+                renderSummary();
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function renderSummary() {
+            api('api/summary').then(data => {
+                elements.summary.innerHTML = `
+                    <div class="summary-card">
+                        <div class="label">전체 장애</div>
+                        <div class="value">${data.total}건</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="label">평균 심각도</div>
+                        <div class="value">${data.numeric_totals.severity ? (data.numeric_totals.severity / (data.total || 1)).toFixed(1) : 0}</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="label">미해결 건수</div>
+                        <div class="value">${(data.by_status.detected || 0) + (data.by_status.investigating || 0)}건</div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderItems() {
+            elements.list.innerHTML = '';
+            state.items.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.dataset.recordId = item.id;
+
+                const tdTitle = document.createElement('td');
+                tdTitle.textContent = item.title;
+
+                const tdService = document.createElement('td');
+                tdService.textContent = item.data.service;
+
+                const tdSev = document.createElement('td');
+                tdSev.textContent = item.data.severity;
+
+                const tdStatus = document.createElement('td');
+                const badge = document.createElement('span');
+                badge.className = `status-badge status-${item.status}`;
+                badge.textContent = item.status.toUpperCase();
+                tdStatus.appendChild(badge);
+
+                const tdActions = document.createElement('td');
+                tdActions.className = 'actions';
+
+                const btnEdit = document.createElement('button');
+                btnEdit.textContent = '수정';
+                btnEdit.className = 'btn-edit';
+                btnEdit.dataset.action = 'edit';
+                btnEdit.onclick = () => editItem(item);
+
+                const btnDel = document.createElement('button');
+                btnDel.textContent = '삭제';
+                btnDel.className = 'btn-delete';
+                btnDel.dataset.action = 'delete';
+                btnDel.onclick = () => deleteItem(item.id);
+
+                const transSelect = document.createElement('select');
+                transSelect.dataset.action = 'transition';
+                const transitions = {
+                    'detected': ['investigating'],
+                    'investigating': ['resolved'],
+                    'resolved': []
+                };
+                const options = transitions[item.status] || [];
+                if (options.length > 0) {
+                    options.forEach(opt => {
+                        const o = document.createElement('option');
+                        o.value = opt;
+                        o.textContent = `→ ${opt}`;
+                        transSelect.appendChild(o);
+                    });
+                    transSelect.onchange = (e) => transitionItem(item.id, e.target.value);
+                } else {
+                    transSelect.disabled = true;
+                    transSelect.textContent = '완료';
+                }
+
+                tdActions.append(btnEdit, btnDel, transSelect);
+                tr.append(tdTitle, tdService, tdSev, tdStatus, tdActions);
+                elements.list.appendChild(tr);
+            });
+        }
+
+        function editItem(item) {
+            document.getElementById('item-id').value = item.id;
+            document.getElementById('title').value = item.title;
+            document.getElementById('service').value = item.data.service;
+            document.getElementById('severity').value = item.data.severity;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function deleteItem(id) {
+            if (!confirm('정말 삭제하시겠습니까?')) return;
+            try {
+                await api(`api/items/${id}`, { method: 'DELETE' });
+                showFeedback('삭제되었습니다.');
+                loadData();
+            } catch (e) {
+                showFeedback(e.message, 'danger');
+            }
+        }
+
+        async function transitionItem(id, status) {
+            try {
+                await api(`api/items/${id}/transition`, { 
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                showFeedback('상태가 변경되었습니다.');
+                loadData();
+            } catch (e) {
+                showFeedback(e.message, 'danger');
+            }
+        }
+
+        elements.form.onsubmit = async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('item-id').value;
+            const payload = {
+                title: document.getElementById('title').value,
+                data: {
+                    service: document.getElementById('service').value,
+                    severity: parseInt(document.getElementById('severity').value, 10)
+                }
+            };
+
+            try {
+                if (id) {
+                    await api(`api/items/${id}`, { 
+                        method: 'PATCH', 
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    showFeedback('수정되었습니다.');
+                } else {
+                    await api('api/items', { 
+                        method: 'POST', 
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    showFeedback('등록되었습니다.');
+                }
+                elements.form.reset();
+                document.getElementById('item-id').value = '';
+                loadData();
+            } catch (e) {
+                showFeedback(e.message, 'danger');
+            }
+        };
+
+        elements.search.oninput = loadData;
+        elements.filter.onchange = loadData;
+        elements.export.onclick = () => {
+            window.location.href = 'api/export.csv';
+        };
+
+        loadData();
+    </script>
+</body>
+</html>

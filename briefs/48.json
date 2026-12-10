@@ -1,0 +1,50 @@
+{
+  "id": "48",
+  "slug": "rag-docs",
+  "category": "개발",
+  "name": "RAG 문서 카탈로그",
+  "statuses": [
+    "new",
+    "indexed",
+    "archived"
+  ],
+  "transitions": {
+    "new": [
+      "indexed"
+    ],
+    "indexed": [
+      "archived"
+    ],
+    "archived": []
+  },
+  "fields": [
+    {
+      "key": "source_url",
+      "type": "url",
+      "label": "문서출처",
+      "required": true,
+      "sample": "https://example.com/reference"
+    },
+    {
+      "key": "chunk_count",
+      "type": "number",
+      "label": "청크수",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "문서 출처와 인덱싱 상태, 청크 수 집계",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s48_",
+  "rag_query": "RAG 문서 카탈로그 문서 출처와 인덱싱 상태, 청크 수 집계 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "검색 목록과 상세 패널"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "30",
+  "slug": "job-runs",
+  "category": "운영",
+  "name": "작업 실행 기록",
+  "statuses": [
+    "queued",
+    "running",
+    "finished"
+  ],
+  "transitions": {
+    "queued": [
+      "running"
+    ],
+    "running": [
+      "finished"
+    ],
+    "finished": []
+  },
+  "fields": [
+    {
+      "key": "job_key",
+      "type": "text",
+      "label": "작업키",
+      "required": true,
+      "sample": "검증 작업키"
+    },
+    {
+      "key": "duration",
+      "type": "number",
+      "label": "실행시간",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "외부 명령 실행 없이 실행 기록과 소요시간 통계",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s30_",
+  "rag_query": "작업 실행 기록 외부 명령 실행 없이 실행 기록과 소요시간 통계 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "분류형 카드와 작업 대시보드"
+}

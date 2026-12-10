@@ -1,0 +1,15 @@
+{
+ "id": "05",
+ "name": "승인 결재",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "b0218243f9b090521dc90b032cf806a0a1f8aaac44c916b3996dbd53ce3fbede",
+  "worker.mjs": "1a889ee8adc15d8576246c30f02553b3bb9ae3150751a397c9562c970df484f9",
+  "ui.html": "7cee963e24d4789421a96e512d7e7ea0d8797105926877496348ef687eb77516"
+ }
+}

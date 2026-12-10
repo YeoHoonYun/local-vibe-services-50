@@ -1,0 +1,15 @@
+{
+ "id": "31",
+ "name": "IT 자산 대장",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "421fa1129ebbe50736740728566af41335866f751f20d22f56d0d664be18b524",
+  "worker.mjs": "96fadfd3f20e2890a4ddd17211b83dfe4b4e5cf114c0550152d7ff81001e42a4",
+  "ui.html": "4e78d50339bebc8b54101a9225836763b5c84be1f43cb350f836878e91771d99"
+ }
+}

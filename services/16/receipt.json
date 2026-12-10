@@ -1,0 +1,15 @@
+{
+ "id": "16",
+ "name": "상품 재고",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "474e94d36ff3e37c7eeb0500d23d6a4670458a5a9a2b87884f76f8a04d84cf91",
+  "worker.mjs": "4c8027f1b808fe2a4774e35ccab7adc5356783cf1d12f9ea41d050acb4e8807f",
+  "ui.html": "f0f9537c61d56df6d8e872e0989787eb552545d1b994f8ddcd676e6484cbb6be"
+ }
+}

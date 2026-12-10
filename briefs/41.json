@@ -1,0 +1,49 @@
+{
+  "id": "41",
+  "slug": "bookmarks",
+  "category": "데이터",
+  "name": "북마크 수집",
+  "statuses": [
+    "new",
+    "reviewed",
+    "archived"
+  ],
+  "transitions": {
+    "new": [
+      "reviewed"
+    ],
+    "reviewed": [
+      "archived"
+    ],
+    "archived": []
+  },
+  "fields": [
+    {
+      "key": "url",
+      "type": "url",
+      "label": "북마크주소",
+      "required": true,
+      "sample": "https://example.com/reference"
+    },
+    {
+      "key": "tags",
+      "type": "text",
+      "label": "태그",
+      "required": true,
+      "sample": "검증 태그"
+    }
+  ],
+  "domain_requirement": "주소 검증과 태그 검색, 읽음·보관 상태",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s41_",
+  "rag_query": "북마크 수집 주소 검증과 태그 검색, 읽음·보관 상태 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "업무 테이블과 지표 대시보드"
+}

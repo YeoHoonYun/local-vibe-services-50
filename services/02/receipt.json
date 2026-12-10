@@ -1,0 +1,15 @@
+{
+ "id": "02",
+ "name": "이슈 트래커",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "6343ec92639b406c0b1f9f155c5472cd02dc64080da6eca32fec36a242a67416",
+  "worker.mjs": "a972aa2bb60bc466089a53d51dc533354aabcf6816b23b6d64fb3f9e8eee9f26",
+  "ui.html": "e0978f2ee207a7ab1f13a5da9bc3e8bf11752200fc78bb0d15821200216a33e0"
+ }
+}

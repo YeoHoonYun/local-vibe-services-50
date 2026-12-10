@@ -1,0 +1,57 @@
+{
+  "id": "17",
+  "slug": "orders",
+  "category": "커머스",
+  "name": "주문 관리",
+  "statuses": [
+    "new",
+    "processing",
+    "completed"
+  ],
+  "transitions": {
+    "new": [
+      "processing"
+    ],
+    "processing": [
+      "completed"
+    ],
+    "completed": []
+  },
+  "fields": [
+    {
+      "key": "quantity",
+      "type": "number",
+      "label": "수량",
+      "required": true,
+      "min": 1,
+      "sample": 3
+    },
+    {
+      "key": "unit_price",
+      "type": "number",
+      "label": "단가",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "서버에서 수량과 단가로 총액 계산, 처리 상태 추적",
+  "unique_fields": [],
+  "computed": {
+    "field": "total",
+    "multiply": [
+      "quantity",
+      "unit_price"
+    ]
+  },
+  "table_prefix": "s17_",
+  "rag_query": "주문 관리 서버에서 수량과 단가로 총액 계산, 처리 상태 추적 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "상태별 보드와 상세 편집"
+}

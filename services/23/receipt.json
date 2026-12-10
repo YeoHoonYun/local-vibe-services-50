@@ -1,0 +1,15 @@
+{
+ "id": "23",
+ "name": "이벤트 운영",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "99d8aba1b59c2533f2770622490d515871ee59cd2221942cd4fecb9bd5841541",
+  "worker.mjs": "49cb6387808a089382706a781f2c8f632ce11ac27167667e83b762f6a169e481",
+  "ui.html": "5b696d0e0619253f2d253c41e36f7d05982eb3d49fae924f33f495ce2c98be7c"
+ }
+}

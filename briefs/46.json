@@ -1,0 +1,49 @@
+{
+  "id": "46",
+  "slug": "prompts",
+  "category": "개발",
+  "name": "프롬프트 버전",
+  "statuses": [
+    "draft",
+    "tested",
+    "published"
+  ],
+  "transitions": {
+    "draft": [
+      "tested"
+    ],
+    "tested": [
+      "published"
+    ],
+    "published": []
+  },
+  "fields": [
+    {
+      "key": "content",
+      "type": "text",
+      "label": "프롬프트본문",
+      "required": true,
+      "sample": "검증 프롬프트본문"
+    },
+    {
+      "key": "version",
+      "type": "text",
+      "label": "버전",
+      "required": true,
+      "sample": "검증 버전"
+    }
+  ],
+  "domain_requirement": "프롬프트 본문과 버전, 테스트·배포 상태",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s46_",
+  "rag_query": "프롬프트 버전 프롬프트 본문과 버전, 테스트·배포 상태 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "업무 테이블과 지표 대시보드"
+}

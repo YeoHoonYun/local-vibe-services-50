@@ -1,0 +1,15 @@
+{
+ "id": "48",
+ "name": "RAG 문서 카탈로그",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "5751676dd510ea1f625e7cd439f10bbc5ee4f43683e9372eb247e1e4573ed6ad",
+  "worker.mjs": "64fcf899edfa68152efa66ac49a70f90a9bebdd551b6934e6f12907b4962874f",
+  "ui.html": "e95739342005db924351c744f40819b06b4fd012d5d9fdb01301179f8109fbe0"
+ }
+}

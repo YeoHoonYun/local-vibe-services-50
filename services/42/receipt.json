@@ -1,0 +1,15 @@
+{
+ "id": "42",
+ "name": "데이터셋 카탈로그",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "9eace00554ba4bbb81b221f88043541a4893ba282c321227e39ee01737b50149",
+  "worker.mjs": "e948c8fbc71a3c431629deeb1b4b73eff3f622a4d7218b8065a9db8e12d7bd4d",
+  "ui.html": "96f20d87edf12278bd46bab42de3ae1d73522b9308711fe0628da6d81e450f2e"
+ }
+}

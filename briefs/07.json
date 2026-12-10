@@ -1,0 +1,50 @@
+{
+  "id": "07",
+  "slug": "support-tickets",
+  "category": "고객",
+  "name": "상담 티켓",
+  "statuses": [
+    "open",
+    "assigned",
+    "closed"
+  ],
+  "transitions": {
+    "open": [
+      "assigned"
+    ],
+    "assigned": [
+      "closed"
+    ],
+    "closed": []
+  },
+  "fields": [
+    {
+      "key": "requester",
+      "type": "email",
+      "label": "요청이메일",
+      "required": true,
+      "sample": "qa@example.com"
+    },
+    {
+      "key": "priority",
+      "type": "number",
+      "label": "긴급도",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "고객 요청 접수와 담당 상태, 해결 이력",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s07_",
+  "rag_query": "상담 티켓 고객 요청 접수와 담당 상태, 해결 이력 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "상태별 보드와 상세 편집"
+}

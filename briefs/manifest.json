@@ -1,0 +1,2510 @@
+[
+  {
+    "id": "01",
+    "slug": "tasks",
+    "category": "업무",
+    "name": "칸반 프로젝트",
+    "statuses": [
+      "todo",
+      "doing",
+      "done"
+    ],
+    "transitions": {
+      "todo": [
+        "doing"
+      ],
+      "doing": [
+        "done"
+      ],
+      "done": []
+    },
+    "fields": [
+      {
+        "key": "priority",
+        "type": "text",
+        "label": "우선순위",
+        "required": true,
+        "sample": "검증 우선순위"
+      },
+      {
+        "key": "estimate",
+        "type": "number",
+        "label": "예상시간",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "마감일과 우선순위별 작업 보드, 진행 중 작업량과 완료율",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s01_",
+    "rag_query": "칸반 프로젝트 마감일과 우선순위별 작업 보드, 진행 중 작업량과 완료율 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "02",
+    "slug": "issues",
+    "category": "업무",
+    "name": "이슈 트래커",
+    "statuses": [
+      "open",
+      "triaged",
+      "resolved"
+    ],
+    "transitions": {
+      "open": [
+        "triaged"
+      ],
+      "triaged": [
+        "resolved"
+      ],
+      "resolved": []
+    },
+    "fields": [
+      {
+        "key": "severity",
+        "type": "number",
+        "label": "심각도",
+        "required": true,
+        "min": 0,
+        "max": 5,
+        "sample": 3
+      },
+      {
+        "key": "component",
+        "type": "text",
+        "label": "구성요소",
+        "required": true,
+        "sample": "검증 구성요소"
+      }
+    ],
+    "domain_requirement": "심각도별 이슈 분류와 재현 정보, 해결 추적",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s02_",
+    "rag_query": "이슈 트래커 심각도별 이슈 분류와 재현 정보, 해결 추적 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "03",
+    "slug": "roadmap",
+    "category": "업무",
+    "name": "제품 로드맵",
+    "statuses": [
+      "proposed",
+      "planned",
+      "released"
+    ],
+    "transitions": {
+      "proposed": [
+        "planned"
+      ],
+      "planned": [
+        "released"
+      ],
+      "released": []
+    },
+    "fields": [
+      {
+        "key": "quarter",
+        "type": "text",
+        "label": "목표분기",
+        "required": true,
+        "sample": "검증 목표분기"
+      },
+      {
+        "key": "impact",
+        "type": "number",
+        "label": "영향도",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "우선순위 결정과 분기별 출시 계획",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s03_",
+    "rag_query": "제품 로드맵 우선순위 결정과 분기별 출시 계획 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "04",
+    "slug": "meeting-actions",
+    "category": "업무",
+    "name": "회의 액션",
+    "statuses": [
+      "assigned",
+      "doing",
+      "done"
+    ],
+    "transitions": {
+      "assigned": [
+        "doing"
+      ],
+      "doing": [
+        "done"
+      ],
+      "done": []
+    },
+    "fields": [
+      {
+        "key": "assignee",
+        "type": "text",
+        "label": "담당자",
+        "required": true,
+        "sample": "검증 담당자"
+      },
+      {
+        "key": "due_date",
+        "type": "date",
+        "label": "기한",
+        "required": true,
+        "sample": "2026-12-21"
+      }
+    ],
+    "domain_requirement": "회의 후속 조치와 담당자별 완료 관리",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s04_",
+    "rag_query": "회의 액션 회의 후속 조치와 담당자별 완료 관리 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "05",
+    "slug": "approvals",
+    "category": "업무",
+    "name": "승인 결재",
+    "statuses": [
+      "draft",
+      "pending",
+      "approved"
+    ],
+    "transitions": {
+      "draft": [
+        "pending"
+      ],
+      "pending": [
+        "approved"
+      ],
+      "approved": []
+    },
+    "fields": [
+      {
+        "key": "requester",
+        "type": "text",
+        "label": "요청자",
+        "required": true,
+        "sample": "검증 요청자"
+      },
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "요청금액",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "초안 제출과 승인, 승인 전 금액 수정 기록",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s05_",
+    "rag_query": "승인 결재 초안 제출과 승인, 승인 전 금액 수정 기록 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  },
+  {
+    "id": "06",
+    "slug": "customers",
+    "category": "고객",
+    "name": "고객 CRM",
+    "statuses": [
+      "lead",
+      "qualified",
+      "customer"
+    ],
+    "transitions": {
+      "lead": [
+        "qualified"
+      ],
+      "qualified": [
+        "customer"
+      ],
+      "customer": []
+    },
+    "fields": [
+      {
+        "key": "email",
+        "type": "email",
+        "label": "이메일",
+        "required": true,
+        "sample": "qa@example.com"
+      },
+      {
+        "key": "value",
+        "type": "number",
+        "label": "예상거래액",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "고객 단계 전환과 거래 규모 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s06_",
+    "rag_query": "고객 CRM 고객 단계 전환과 거래 규모 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "07",
+    "slug": "support-tickets",
+    "category": "고객",
+    "name": "상담 티켓",
+    "statuses": [
+      "open",
+      "assigned",
+      "closed"
+    ],
+    "transitions": {
+      "open": [
+        "assigned"
+      ],
+      "assigned": [
+        "closed"
+      ],
+      "closed": []
+    },
+    "fields": [
+      {
+        "key": "requester",
+        "type": "email",
+        "label": "요청이메일",
+        "required": true,
+        "sample": "qa@example.com"
+      },
+      {
+        "key": "priority",
+        "type": "number",
+        "label": "긴급도",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "고객 요청 접수와 담당 상태, 해결 이력",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s07_",
+    "rag_query": "상담 티켓 고객 요청 접수와 담당 상태, 해결 이력 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "08",
+    "slug": "sales",
+    "category": "고객",
+    "name": "영업 파이프라인",
+    "statuses": [
+      "new",
+      "negotiating",
+      "won"
+    ],
+    "transitions": {
+      "new": [
+        "negotiating"
+      ],
+      "negotiating": [
+        "won"
+      ],
+      "won": []
+    },
+    "fields": [
+      {
+        "key": "company",
+        "type": "text",
+        "label": "회사명",
+        "required": true,
+        "sample": "검증 회사명"
+      },
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "거래금액",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "협상 단계와 예상 매출, 수주 전환",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s08_",
+    "rag_query": "영업 파이프라인 협상 단계와 예상 매출, 수주 전환 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "09",
+    "slug": "onboarding",
+    "category": "고객",
+    "name": "고객 온보딩",
+    "statuses": [
+      "invited",
+      "in_progress",
+      "completed"
+    ],
+    "transitions": {
+      "invited": [
+        "in_progress"
+      ],
+      "in_progress": [
+        "completed"
+      ],
+      "completed": []
+    },
+    "fields": [
+      {
+        "key": "contact",
+        "type": "email",
+        "label": "담당이메일",
+        "required": true,
+        "sample": "qa@example.com"
+      },
+      {
+        "key": "progress",
+        "type": "number",
+        "label": "진행률",
+        "required": true,
+        "min": 0,
+        "max": 100,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "고객 도입 과정과 진행률, 완료 체크",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s09_",
+    "rag_query": "고객 온보딩 고객 도입 과정과 진행률, 완료 체크 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "10",
+    "slug": "feedback",
+    "category": "고객",
+    "name": "피드백 보드",
+    "statuses": [
+      "new",
+      "reviewed",
+      "accepted"
+    ],
+    "transitions": {
+      "new": [
+        "reviewed"
+      ],
+      "reviewed": [
+        "accepted"
+      ],
+      "accepted": []
+    },
+    "fields": [
+      {
+        "key": "category",
+        "type": "text",
+        "label": "분류",
+        "required": true,
+        "sample": "검증 분류"
+      },
+      {
+        "key": "votes",
+        "type": "number",
+        "label": "투표수",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "기능 요청 수집과 검토, 투표 기반 우선순위",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s10_",
+    "rag_query": "피드백 보드 기능 요청 수집과 검토, 투표 기반 우선순위 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  },
+  {
+    "id": "11",
+    "slug": "wiki",
+    "category": "콘텐츠",
+    "name": "문서 위키",
+    "statuses": [
+      "draft",
+      "review",
+      "published"
+    ],
+    "transitions": {
+      "draft": [
+        "review"
+      ],
+      "review": [
+        "published"
+      ],
+      "published": []
+    },
+    "fields": [
+      {
+        "key": "slug",
+        "type": "text",
+        "label": "문서주소",
+        "required": true,
+        "sample": "검증 문서주소"
+      },
+      {
+        "key": "body",
+        "type": "text",
+        "label": "본문",
+        "required": true,
+        "sample": "검증 본문"
+      }
+    ],
+    "domain_requirement": "문서 초안 검토 발행과 검색, 변경 이력",
+    "unique_fields": [
+      "slug"
+    ],
+    "computed": null,
+    "table_prefix": "s11_",
+    "rag_query": "문서 위키 문서 초안 검토 발행과 검색, 변경 이력 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "12",
+    "slug": "blog-cms",
+    "category": "콘텐츠",
+    "name": "블로그 CMS",
+    "statuses": [
+      "draft",
+      "scheduled",
+      "published"
+    ],
+    "transitions": {
+      "draft": [
+        "scheduled"
+      ],
+      "scheduled": [
+        "published"
+      ],
+      "published": []
+    },
+    "fields": [
+      {
+        "key": "slug",
+        "type": "text",
+        "label": "글주소",
+        "required": true,
+        "sample": "검증 글주소"
+      },
+      {
+        "key": "body",
+        "type": "text",
+        "label": "본문",
+        "required": true,
+        "sample": "검증 본문"
+      }
+    ],
+    "domain_requirement": "글 작성과 발행 상태, 콘텐츠 검색",
+    "unique_fields": [
+      "slug"
+    ],
+    "computed": null,
+    "table_prefix": "s12_",
+    "rag_query": "블로그 CMS 글 작성과 발행 상태, 콘텐츠 검색 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "13",
+    "slug": "editorial",
+    "category": "콘텐츠",
+    "name": "에디토리얼 캘린더",
+    "statuses": [
+      "idea",
+      "writing",
+      "published"
+    ],
+    "transitions": {
+      "idea": [
+        "writing"
+      ],
+      "writing": [
+        "published"
+      ],
+      "published": []
+    },
+    "fields": [
+      {
+        "key": "channel",
+        "type": "text",
+        "label": "발행채널",
+        "required": true,
+        "sample": "검증 발행채널"
+      },
+      {
+        "key": "publish_date",
+        "type": "date",
+        "label": "발행일",
+        "required": true,
+        "sample": "2026-12-21"
+      }
+    ],
+    "domain_requirement": "채널별 제작 일정과 발행 관리",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s13_",
+    "rag_query": "에디토리얼 캘린더 채널별 제작 일정과 발행 관리 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "14",
+    "slug": "assets",
+    "category": "콘텐츠",
+    "name": "디지털 자산 목록",
+    "statuses": [
+      "new",
+      "approved",
+      "archived"
+    ],
+    "transitions": {
+      "new": [
+        "approved"
+      ],
+      "approved": [
+        "archived"
+      ],
+      "archived": []
+    },
+    "fields": [
+      {
+        "key": "asset_url",
+        "type": "url",
+        "label": "자산주소",
+        "required": true,
+        "sample": "https://example.com/reference"
+      },
+      {
+        "key": "kind",
+        "type": "text",
+        "label": "종류",
+        "required": true,
+        "sample": "검증 종류"
+      }
+    ],
+    "domain_requirement": "실제 파일 업로드 대신 자산 링크와 승인, 분류 검색",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s14_",
+    "rag_query": "디지털 자산 목록 실제 파일 업로드 대신 자산 링크와 승인, 분류 검색 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "15",
+    "slug": "surveys",
+    "category": "콘텐츠",
+    "name": "설문 관리",
+    "statuses": [
+      "draft",
+      "open",
+      "closed"
+    ],
+    "transitions": {
+      "draft": [
+        "open"
+      ],
+      "open": [
+        "closed"
+      ],
+      "closed": []
+    },
+    "fields": [
+      {
+        "key": "question",
+        "type": "text",
+        "label": "설문질문",
+        "required": true,
+        "sample": "검증 설문질문"
+      },
+      {
+        "key": "response_count",
+        "type": "number",
+        "label": "응답수",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "설문 설계와 공개 상태, 응답 수 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s15_",
+    "rag_query": "설문 관리 설문 설계와 공개 상태, 응답 수 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  },
+  {
+    "id": "16",
+    "slug": "inventory",
+    "category": "커머스",
+    "name": "상품 재고",
+    "statuses": [
+      "active",
+      "low_stock",
+      "archived"
+    ],
+    "transitions": {
+      "active": [
+        "low_stock"
+      ],
+      "low_stock": [
+        "archived"
+      ],
+      "archived": []
+    },
+    "fields": [
+      {
+        "key": "sku",
+        "type": "text",
+        "label": "상품코드",
+        "required": true,
+        "sample": "검증 상품코드"
+      },
+      {
+        "key": "quantity",
+        "type": "number",
+        "label": "재고수량",
+        "required": true,
+        "min": 1,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "상품코드 중복 방지와 수량, 재고 부족 관리",
+    "unique_fields": [
+      "sku"
+    ],
+    "computed": null,
+    "table_prefix": "s16_",
+    "rag_query": "상품 재고 상품코드 중복 방지와 수량, 재고 부족 관리 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "17",
+    "slug": "orders",
+    "category": "커머스",
+    "name": "주문 관리",
+    "statuses": [
+      "new",
+      "processing",
+      "completed"
+    ],
+    "transitions": {
+      "new": [
+        "processing"
+      ],
+      "processing": [
+        "completed"
+      ],
+      "completed": []
+    },
+    "fields": [
+      {
+        "key": "quantity",
+        "type": "number",
+        "label": "수량",
+        "required": true,
+        "min": 1,
+        "sample": 3
+      },
+      {
+        "key": "unit_price",
+        "type": "number",
+        "label": "단가",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "서버에서 수량과 단가로 총액 계산, 처리 상태 추적",
+    "unique_fields": [],
+    "computed": {
+      "field": "total",
+      "multiply": [
+        "quantity",
+        "unit_price"
+      ]
+    },
+    "table_prefix": "s17_",
+    "rag_query": "주문 관리 서버에서 수량과 단가로 총액 계산, 처리 상태 추적 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "18",
+    "slug": "purchase-orders",
+    "category": "커머스",
+    "name": "구매 발주",
+    "statuses": [
+      "draft",
+      "ordered",
+      "received"
+    ],
+    "transitions": {
+      "draft": [
+        "ordered"
+      ],
+      "ordered": [
+        "received"
+      ],
+      "received": []
+    },
+    "fields": [
+      {
+        "key": "supplier",
+        "type": "text",
+        "label": "공급사",
+        "required": true,
+        "sample": "검증 공급사"
+      },
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "발주금액",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "공급사별 발주와 입고 상태, 금액 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s18_",
+    "rag_query": "구매 발주 공급사별 발주와 입고 상태, 금액 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "19",
+    "slug": "returns",
+    "category": "커머스",
+    "name": "반품 요청",
+    "statuses": [
+      "requested",
+      "approved",
+      "completed"
+    ],
+    "transitions": {
+      "requested": [
+        "approved"
+      ],
+      "approved": [
+        "completed"
+      ],
+      "completed": []
+    },
+    "fields": [
+      {
+        "key": "order_ref",
+        "type": "text",
+        "label": "주문번호",
+        "required": true,
+        "sample": "검증 주문번호"
+      },
+      {
+        "key": "refund_amount",
+        "type": "number",
+        "label": "환불예정액",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "반품 승인과 처리 기록, 실제 결제 없이 환불 예정 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s19_",
+    "rag_query": "반품 요청 반품 승인과 처리 기록, 실제 결제 없이 환불 예정 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "20",
+    "slug": "promotions",
+    "category": "커머스",
+    "name": "프로모션 코드",
+    "statuses": [
+      "draft",
+      "active",
+      "expired"
+    ],
+    "transitions": {
+      "draft": [
+        "active"
+      ],
+      "active": [
+        "expired"
+      ],
+      "expired": []
+    },
+    "fields": [
+      {
+        "key": "code",
+        "type": "text",
+        "label": "프로모션코드",
+        "required": true,
+        "sample": "검증 프로모션코드"
+      },
+      {
+        "key": "discount",
+        "type": "number",
+        "label": "할인율",
+        "required": true,
+        "min": 0,
+        "max": 100,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "중복 코드와 0~100 할인율 검증, 활성 상태 관리",
+    "unique_fields": [
+      "code"
+    ],
+    "computed": null,
+    "table_prefix": "s20_",
+    "rag_query": "프로모션 코드 중복 코드와 0~100 할인율 검증, 활성 상태 관리 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  },
+  {
+    "id": "21",
+    "slug": "rooms",
+    "category": "예약",
+    "name": "회의실 예약",
+    "statuses": [
+      "requested",
+      "confirmed",
+      "completed"
+    ],
+    "transitions": {
+      "requested": [
+        "confirmed"
+      ],
+      "confirmed": [
+        "completed"
+      ],
+      "completed": []
+    },
+    "fields": [
+      {
+        "key": "resource",
+        "type": "text",
+        "label": "회의실",
+        "required": true,
+        "sample": "검증 회의실"
+      },
+      {
+        "key": "start_date",
+        "type": "date",
+        "label": "시작일",
+        "required": true,
+        "sample": "2026-12-21"
+      }
+    ],
+    "domain_requirement": "회의실과 예약일 관리, 예약 승인 이력",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s21_",
+    "rag_query": "회의실 예약 회의실과 예약일 관리, 예약 승인 이력 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "22",
+    "slug": "appointments",
+    "category": "예약",
+    "name": "상담 일정",
+    "statuses": [
+      "requested",
+      "confirmed",
+      "completed"
+    ],
+    "transitions": {
+      "requested": [
+        "confirmed"
+      ],
+      "confirmed": [
+        "completed"
+      ],
+      "completed": []
+    },
+    "fields": [
+      {
+        "key": "customer",
+        "type": "email",
+        "label": "고객이메일",
+        "required": true,
+        "sample": "qa@example.com"
+      },
+      {
+        "key": "start_date",
+        "type": "date",
+        "label": "상담일",
+        "required": true,
+        "sample": "2026-12-21"
+      }
+    ],
+    "domain_requirement": "고객별 일정과 확정 처리, 일정 검색",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s22_",
+    "rag_query": "상담 일정 고객별 일정과 확정 처리, 일정 검색 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "23",
+    "slug": "events",
+    "category": "예약",
+    "name": "이벤트 운영",
+    "statuses": [
+      "draft",
+      "open",
+      "completed"
+    ],
+    "transitions": {
+      "draft": [
+        "open"
+      ],
+      "open": [
+        "completed"
+      ],
+      "completed": []
+    },
+    "fields": [
+      {
+        "key": "location",
+        "type": "text",
+        "label": "장소",
+        "required": true,
+        "sample": "검증 장소"
+      },
+      {
+        "key": "capacity",
+        "type": "number",
+        "label": "정원",
+        "required": true,
+        "min": 1,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "이벤트 정원과 장소, 모집 상태 관리",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s23_",
+    "rag_query": "이벤트 운영 이벤트 정원과 장소, 모집 상태 관리 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "24",
+    "slug": "courses",
+    "category": "예약",
+    "name": "교육 과정",
+    "statuses": [
+      "draft",
+      "enrolling",
+      "closed"
+    ],
+    "transitions": {
+      "draft": [
+        "enrolling"
+      ],
+      "enrolling": [
+        "closed"
+      ],
+      "closed": []
+    },
+    "fields": [
+      {
+        "key": "instructor",
+        "type": "text",
+        "label": "강사",
+        "required": true,
+        "sample": "검증 강사"
+      },
+      {
+        "key": "capacity",
+        "type": "number",
+        "label": "정원",
+        "required": true,
+        "min": 1,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "과정 모집과 마감, 강사별 수강 정원 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s24_",
+    "rag_query": "교육 과정 과정 모집과 마감, 강사별 수강 정원 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "25",
+    "slug": "rentals",
+    "category": "예약",
+    "name": "시설 대여",
+    "statuses": [
+      "requested",
+      "approved",
+      "returned"
+    ],
+    "transitions": {
+      "requested": [
+        "approved"
+      ],
+      "approved": [
+        "returned"
+      ],
+      "returned": []
+    },
+    "fields": [
+      {
+        "key": "equipment",
+        "type": "text",
+        "label": "장비명",
+        "required": true,
+        "sample": "검증 장비명"
+      },
+      {
+        "key": "quantity",
+        "type": "number",
+        "label": "대여수량",
+        "required": true,
+        "min": 1,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "장비 대여 승인과 반납 이력, 수량 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s25_",
+    "rag_query": "시설 대여 장비 대여 승인과 반납 이력, 수량 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  },
+  {
+    "id": "26",
+    "slug": "incidents",
+    "category": "운영",
+    "name": "장애 대응",
+    "statuses": [
+      "detected",
+      "investigating",
+      "resolved"
+    ],
+    "transitions": {
+      "detected": [
+        "investigating"
+      ],
+      "investigating": [
+        "resolved"
+      ],
+      "resolved": []
+    },
+    "fields": [
+      {
+        "key": "service",
+        "type": "text",
+        "label": "대상서비스",
+        "required": true,
+        "sample": "검증 대상서비스"
+      },
+      {
+        "key": "severity",
+        "type": "number",
+        "label": "심각도",
+        "required": true,
+        "min": 0,
+        "max": 5,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "장애 심각도와 조사·해결 이력",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s26_",
+    "rag_query": "장애 대응 장애 심각도와 조사·해결 이력 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "27",
+    "slug": "changes",
+    "category": "운영",
+    "name": "변경 요청",
+    "statuses": [
+      "draft",
+      "approved",
+      "deployed"
+    ],
+    "transitions": {
+      "draft": [
+        "approved"
+      ],
+      "approved": [
+        "deployed"
+      ],
+      "deployed": []
+    },
+    "fields": [
+      {
+        "key": "target",
+        "type": "text",
+        "label": "변경대상",
+        "required": true,
+        "sample": "검증 변경대상"
+      },
+      {
+        "key": "risk",
+        "type": "number",
+        "label": "위험도",
+        "required": true,
+        "min": 0,
+        "max": 5,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "변경 승인과 배포 상태, 위험도 검증",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s27_",
+    "rag_query": "변경 요청 변경 승인과 배포 상태, 위험도 검증 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "28",
+    "slug": "releases",
+    "category": "운영",
+    "name": "릴리스 관리",
+    "statuses": [
+      "planned",
+      "testing",
+      "released"
+    ],
+    "transitions": {
+      "planned": [
+        "testing"
+      ],
+      "testing": [
+        "released"
+      ],
+      "released": []
+    },
+    "fields": [
+      {
+        "key": "version",
+        "type": "text",
+        "label": "버전",
+        "required": true,
+        "sample": "검증 버전"
+      },
+      {
+        "key": "repository",
+        "type": "url",
+        "label": "저장소주소",
+        "required": true,
+        "sample": "https://example.com/reference"
+      }
+    ],
+    "domain_requirement": "버전별 테스트와 출시 이력",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s28_",
+    "rag_query": "릴리스 관리 버전별 테스트와 출시 이력 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "29",
+    "slug": "status-notices",
+    "category": "운영",
+    "name": "상태 공지",
+    "statuses": [
+      "draft",
+      "published",
+      "resolved"
+    ],
+    "transitions": {
+      "draft": [
+        "published"
+      ],
+      "published": [
+        "resolved"
+      ],
+      "resolved": []
+    },
+    "fields": [
+      {
+        "key": "component",
+        "type": "text",
+        "label": "구성요소",
+        "required": true,
+        "sample": "검증 구성요소"
+      },
+      {
+        "key": "message",
+        "type": "text",
+        "label": "공지내용",
+        "required": true,
+        "sample": "검증 공지내용"
+      }
+    ],
+    "domain_requirement": "구성요소별 상태 공지 발행과 해결 기록",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s29_",
+    "rag_query": "상태 공지 구성요소별 상태 공지 발행과 해결 기록 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "30",
+    "slug": "job-runs",
+    "category": "운영",
+    "name": "작업 실행 기록",
+    "statuses": [
+      "queued",
+      "running",
+      "finished"
+    ],
+    "transitions": {
+      "queued": [
+        "running"
+      ],
+      "running": [
+        "finished"
+      ],
+      "finished": []
+    },
+    "fields": [
+      {
+        "key": "job_key",
+        "type": "text",
+        "label": "작업키",
+        "required": true,
+        "sample": "검증 작업키"
+      },
+      {
+        "key": "duration",
+        "type": "number",
+        "label": "실행시간",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "외부 명령 실행 없이 실행 기록과 소요시간 통계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s30_",
+    "rag_query": "작업 실행 기록 외부 명령 실행 없이 실행 기록과 소요시간 통계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  },
+  {
+    "id": "31",
+    "slug": "it-assets",
+    "category": "자산",
+    "name": "IT 자산 대장",
+    "statuses": [
+      "available",
+      "assigned",
+      "retired"
+    ],
+    "transitions": {
+      "available": [
+        "assigned"
+      ],
+      "assigned": [
+        "retired"
+      ],
+      "retired": []
+    },
+    "fields": [
+      {
+        "key": "serial",
+        "type": "text",
+        "label": "일련번호",
+        "required": true,
+        "sample": "검증 일련번호"
+      },
+      {
+        "key": "cost",
+        "type": "number",
+        "label": "취득가격",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "일련번호 중복 방지와 배정·폐기 이력",
+    "unique_fields": [
+      "serial"
+    ],
+    "computed": null,
+    "table_prefix": "s31_",
+    "rag_query": "IT 자산 대장 일련번호 중복 방지와 배정·폐기 이력 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "32",
+    "slug": "licenses",
+    "category": "자산",
+    "name": "라이선스 대장",
+    "statuses": [
+      "requested",
+      "active",
+      "expired"
+    ],
+    "transitions": {
+      "requested": [
+        "active"
+      ],
+      "active": [
+        "expired"
+      ],
+      "expired": []
+    },
+    "fields": [
+      {
+        "key": "vendor",
+        "type": "text",
+        "label": "공급사",
+        "required": true,
+        "sample": "검증 공급사"
+      },
+      {
+        "key": "seats",
+        "type": "number",
+        "label": "좌석수",
+        "required": true,
+        "min": 1,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "소프트웨어 공급사와 사용 좌석, 갱신 상태",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s32_",
+    "rag_query": "라이선스 대장 소프트웨어 공급사와 사용 좌석, 갱신 상태 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "33",
+    "slug": "vendors",
+    "category": "자산",
+    "name": "공급업체 관리",
+    "statuses": [
+      "prospect",
+      "approved",
+      "inactive"
+    ],
+    "transitions": {
+      "prospect": [
+        "approved"
+      ],
+      "approved": [
+        "inactive"
+      ],
+      "inactive": []
+    },
+    "fields": [
+      {
+        "key": "email",
+        "type": "email",
+        "label": "연락이메일",
+        "required": true,
+        "sample": "qa@example.com"
+      },
+      {
+        "key": "rating",
+        "type": "number",
+        "label": "평가점수",
+        "required": true,
+        "min": 0,
+        "max": 5,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "공급사 승인과 평가 점수, 연락처 검색",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s33_",
+    "rag_query": "공급업체 관리 공급사 승인과 평가 점수, 연락처 검색 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "34",
+    "slug": "contracts",
+    "category": "자산",
+    "name": "계약 대장",
+    "statuses": [
+      "draft",
+      "active",
+      "closed"
+    ],
+    "transitions": {
+      "draft": [
+        "active"
+      ],
+      "active": [
+        "closed"
+      ],
+      "closed": []
+    },
+    "fields": [
+      {
+        "key": "counterparty",
+        "type": "text",
+        "label": "계약상대",
+        "required": true,
+        "sample": "검증 계약상대"
+      },
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "계약금액",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "계약별 금액과 상태, 변경 이력",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s34_",
+    "rag_query": "계약 대장 계약별 금액과 상태, 변경 이력 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "35",
+    "slug": "expenses",
+    "category": "자산",
+    "name": "비용 신청",
+    "statuses": [
+      "draft",
+      "submitted",
+      "approved"
+    ],
+    "transitions": {
+      "draft": [
+        "submitted"
+      ],
+      "submitted": [
+        "approved"
+      ],
+      "approved": []
+    },
+    "fields": [
+      {
+        "key": "category",
+        "type": "text",
+        "label": "비용분류",
+        "required": true,
+        "sample": "검증 비용분류"
+      },
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "신청금액",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "비용 제출과 승인, 분류별 금액 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s35_",
+    "rag_query": "비용 신청 비용 제출과 승인, 분류별 금액 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  },
+  {
+    "id": "36",
+    "slug": "members",
+    "category": "커뮤니티",
+    "name": "멤버 디렉터리",
+    "statuses": [
+      "invited",
+      "active",
+      "inactive"
+    ],
+    "transitions": {
+      "invited": [
+        "active"
+      ],
+      "active": [
+        "inactive"
+      ],
+      "inactive": []
+    },
+    "fields": [
+      {
+        "key": "email",
+        "type": "email",
+        "label": "이메일",
+        "required": true,
+        "sample": "qa@example.com"
+      },
+      {
+        "key": "role",
+        "type": "text",
+        "label": "역할",
+        "required": true,
+        "sample": "검증 역할"
+      }
+    ],
+    "domain_requirement": "멤버 연락처와 활성 상태, 역할별 검색",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s36_",
+    "rag_query": "멤버 디렉터리 멤버 연락처와 활성 상태, 역할별 검색 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "37",
+    "slug": "discussions",
+    "category": "커뮤니티",
+    "name": "토론 보드",
+    "statuses": [
+      "open",
+      "answered",
+      "closed"
+    ],
+    "transitions": {
+      "open": [
+        "answered"
+      ],
+      "answered": [
+        "closed"
+      ],
+      "closed": []
+    },
+    "fields": [
+      {
+        "key": "category",
+        "type": "text",
+        "label": "주제분류",
+        "required": true,
+        "sample": "검증 주제분류"
+      },
+      {
+        "key": "body",
+        "type": "text",
+        "label": "본문",
+        "required": true,
+        "sample": "검증 본문"
+      }
+    ],
+    "domain_requirement": "질문과 토론, 답변 완료와 종료 처리",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s37_",
+    "rag_query": "토론 보드 질문과 토론, 답변 완료와 종료 처리 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "38",
+    "slug": "moderation",
+    "category": "커뮤니티",
+    "name": "커뮤니티 신고",
+    "statuses": [
+      "reported",
+      "reviewing",
+      "resolved"
+    ],
+    "transitions": {
+      "reported": [
+        "reviewing"
+      ],
+      "reviewing": [
+        "resolved"
+      ],
+      "resolved": []
+    },
+    "fields": [
+      {
+        "key": "target_url",
+        "type": "url",
+        "label": "대상주소",
+        "required": true,
+        "sample": "https://example.com/reference"
+      },
+      {
+        "key": "reason",
+        "type": "text",
+        "label": "신고사유",
+        "required": true,
+        "sample": "검증 신고사유"
+      }
+    ],
+    "domain_requirement": "신고 접수와 검토, 조치 기록",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s38_",
+    "rag_query": "커뮤니티 신고 신고 접수와 검토, 조치 기록 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "39",
+    "slug": "attendees",
+    "category": "커뮤니티",
+    "name": "이벤트 참가자",
+    "statuses": [
+      "registered",
+      "confirmed",
+      "attended"
+    ],
+    "transitions": {
+      "registered": [
+        "confirmed"
+      ],
+      "confirmed": [
+        "attended"
+      ],
+      "attended": []
+    },
+    "fields": [
+      {
+        "key": "email",
+        "type": "email",
+        "label": "참가이메일",
+        "required": true,
+        "sample": "qa@example.com"
+      },
+      {
+        "key": "event",
+        "type": "text",
+        "label": "이벤트명",
+        "required": true,
+        "sample": "검증 이벤트명"
+      }
+    ],
+    "domain_requirement": "참가 신청과 확정, 출석 상태 관리",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s39_",
+    "rag_query": "이벤트 참가자 참가 신청과 확정, 출석 상태 관리 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "40",
+    "slug": "learning",
+    "category": "커뮤니티",
+    "name": "학습 진도",
+    "statuses": [
+      "planned",
+      "studying",
+      "completed"
+    ],
+    "transitions": {
+      "planned": [
+        "studying"
+      ],
+      "studying": [
+        "completed"
+      ],
+      "completed": []
+    },
+    "fields": [
+      {
+        "key": "topic",
+        "type": "text",
+        "label": "학습주제",
+        "required": true,
+        "sample": "검증 학습주제"
+      },
+      {
+        "key": "progress",
+        "type": "number",
+        "label": "진행률",
+        "required": true,
+        "min": 0,
+        "max": 100,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "주제별 학습 계획과 진도, 완료율",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s40_",
+    "rag_query": "학습 진도 주제별 학습 계획과 진도, 완료율 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  },
+  {
+    "id": "41",
+    "slug": "bookmarks",
+    "category": "데이터",
+    "name": "북마크 수집",
+    "statuses": [
+      "new",
+      "reviewed",
+      "archived"
+    ],
+    "transitions": {
+      "new": [
+        "reviewed"
+      ],
+      "reviewed": [
+        "archived"
+      ],
+      "archived": []
+    },
+    "fields": [
+      {
+        "key": "url",
+        "type": "url",
+        "label": "북마크주소",
+        "required": true,
+        "sample": "https://example.com/reference"
+      },
+      {
+        "key": "tags",
+        "type": "text",
+        "label": "태그",
+        "required": true,
+        "sample": "검증 태그"
+      }
+    ],
+    "domain_requirement": "주소 검증과 태그 검색, 읽음·보관 상태",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s41_",
+    "rag_query": "북마크 수집 주소 검증과 태그 검색, 읽음·보관 상태 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "42",
+    "slug": "datasets",
+    "category": "데이터",
+    "name": "데이터셋 카탈로그",
+    "statuses": [
+      "draft",
+      "validated",
+      "published"
+    ],
+    "transitions": {
+      "draft": [
+        "validated"
+      ],
+      "validated": [
+        "published"
+      ],
+      "published": []
+    },
+    "fields": [
+      {
+        "key": "source_url",
+        "type": "url",
+        "label": "출처주소",
+        "required": true,
+        "sample": "https://example.com/reference"
+      },
+      {
+        "key": "row_count",
+        "type": "number",
+        "label": "행수",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "데이터 출처와 검증·발행 상태, 규모 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s42_",
+    "rag_query": "데이터셋 카탈로그 데이터 출처와 검증·발행 상태, 규모 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "43",
+    "slug": "experiments",
+    "category": "데이터",
+    "name": "실험 추적",
+    "statuses": [
+      "planned",
+      "running",
+      "finished"
+    ],
+    "transitions": {
+      "planned": [
+        "running"
+      ],
+      "running": [
+        "finished"
+      ],
+      "finished": []
+    },
+    "fields": [
+      {
+        "key": "hypothesis",
+        "type": "text",
+        "label": "가설",
+        "required": true,
+        "sample": "검증 가설"
+      },
+      {
+        "key": "score",
+        "type": "number",
+        "label": "평가지표",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "실험 가설과 진행, 결과 지표 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s43_",
+    "rag_query": "실험 추적 실험 가설과 진행, 결과 지표 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "44",
+    "slug": "quality-checks",
+    "category": "데이터",
+    "name": "품질 점검",
+    "statuses": [
+      "pending",
+      "checking",
+      "passed"
+    ],
+    "transitions": {
+      "pending": [
+        "checking"
+      ],
+      "checking": [
+        "passed"
+      ],
+      "passed": []
+    },
+    "fields": [
+      {
+        "key": "dataset",
+        "type": "text",
+        "label": "데이터셋",
+        "required": true,
+        "sample": "검증 데이터셋"
+      },
+      {
+        "key": "failure_count",
+        "type": "number",
+        "label": "오류수",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "검사 대상과 오류 수, 점검 완료 이력",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s44_",
+    "rag_query": "품질 점검 검사 대상과 오류 수, 점검 완료 이력 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "45",
+    "slug": "api-catalog",
+    "category": "데이터",
+    "name": "API 목록",
+    "statuses": [
+      "draft",
+      "reviewed",
+      "published"
+    ],
+    "transitions": {
+      "draft": [
+        "reviewed"
+      ],
+      "reviewed": [
+        "published"
+      ],
+      "published": []
+    },
+    "fields": [
+      {
+        "key": "endpoint",
+        "type": "url",
+        "label": "API주소",
+        "required": true,
+        "sample": "https://example.com/reference"
+      },
+      {
+        "key": "method",
+        "type": "text",
+        "label": "HTTP메서드",
+        "required": true,
+        "sample": "검증 HTTP메서드"
+      }
+    ],
+    "domain_requirement": "API 문서 목록과 검토, 주소·메서드 검색",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s45_",
+    "rag_query": "API 목록 API 문서 목록과 검토, 주소·메서드 검색 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  },
+  {
+    "id": "46",
+    "slug": "prompts",
+    "category": "개발",
+    "name": "프롬프트 버전",
+    "statuses": [
+      "draft",
+      "tested",
+      "published"
+    ],
+    "transitions": {
+      "draft": [
+        "tested"
+      ],
+      "tested": [
+        "published"
+      ],
+      "published": []
+    },
+    "fields": [
+      {
+        "key": "content",
+        "type": "text",
+        "label": "프롬프트본문",
+        "required": true,
+        "sample": "검증 프롬프트본문"
+      },
+      {
+        "key": "version",
+        "type": "text",
+        "label": "버전",
+        "required": true,
+        "sample": "검증 버전"
+      }
+    ],
+    "domain_requirement": "프롬프트 본문과 버전, 테스트·배포 상태",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s46_",
+    "rag_query": "프롬프트 버전 프롬프트 본문과 버전, 테스트·배포 상태 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "업무 테이블과 지표 대시보드"
+  },
+  {
+    "id": "47",
+    "slug": "evaluations",
+    "category": "개발",
+    "name": "모델 평가 기록",
+    "statuses": [
+      "planned",
+      "running",
+      "finished"
+    ],
+    "transitions": {
+      "planned": [
+        "running"
+      ],
+      "running": [
+        "finished"
+      ],
+      "finished": []
+    },
+    "fields": [
+      {
+        "key": "model",
+        "type": "text",
+        "label": "모델명",
+        "required": true,
+        "sample": "검증 모델명"
+      },
+      {
+        "key": "score",
+        "type": "number",
+        "label": "점수",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "실제 모델 호출 없이 평가 기록과 점수 비교",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s47_",
+    "rag_query": "모델 평가 기록 실제 모델 호출 없이 평가 기록과 점수 비교 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "상태별 보드와 상세 편집"
+  },
+  {
+    "id": "48",
+    "slug": "rag-docs",
+    "category": "개발",
+    "name": "RAG 문서 카탈로그",
+    "statuses": [
+      "new",
+      "indexed",
+      "archived"
+    ],
+    "transitions": {
+      "new": [
+        "indexed"
+      ],
+      "indexed": [
+        "archived"
+      ],
+      "archived": []
+    },
+    "fields": [
+      {
+        "key": "source_url",
+        "type": "url",
+        "label": "문서출처",
+        "required": true,
+        "sample": "https://example.com/reference"
+      },
+      {
+        "key": "chunk_count",
+        "type": "number",
+        "label": "청크수",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "문서 출처와 인덱싱 상태, 청크 수 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s48_",
+    "rag_query": "RAG 문서 카탈로그 문서 출처와 인덱싱 상태, 청크 수 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "검색 목록과 상세 패널"
+  },
+  {
+    "id": "49",
+    "slug": "agent-tasks",
+    "category": "개발",
+    "name": "에이전트 작업 큐",
+    "statuses": [
+      "queued",
+      "running",
+      "completed"
+    ],
+    "transitions": {
+      "queued": [
+        "running"
+      ],
+      "running": [
+        "completed"
+      ],
+      "completed": []
+    },
+    "fields": [
+      {
+        "key": "agent",
+        "type": "text",
+        "label": "담당에이전트",
+        "required": true,
+        "sample": "검증 담당에이전트"
+      },
+      {
+        "key": "duration",
+        "type": "number",
+        "label": "소요시간",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "외부 프로그램 실행 없이 작업 큐 기록과 상태 전환",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s49_",
+    "rag_query": "에이전트 작업 큐 외부 프로그램 실행 없이 작업 큐 기록과 상태 전환 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "타임라인과 작업 폼"
+  },
+  {
+    "id": "50",
+    "slug": "acceptance-tests",
+    "category": "개발",
+    "name": "인수 테스트 관리",
+    "statuses": [
+      "draft",
+      "running",
+      "passed"
+    ],
+    "transitions": {
+      "draft": [
+        "running"
+      ],
+      "running": [
+        "passed"
+      ],
+      "passed": []
+    },
+    "fields": [
+      {
+        "key": "scenario",
+        "type": "text",
+        "label": "테스트시나리오",
+        "required": true,
+        "sample": "검증 테스트시나리오"
+      },
+      {
+        "key": "assertion_count",
+        "type": "number",
+        "label": "검증수",
+        "required": true,
+        "min": 0,
+        "sample": 3
+      }
+    ],
+    "domain_requirement": "인수 시나리오와 실행 상태, 검증 항목 수 집계",
+    "unique_fields": [],
+    "computed": null,
+    "table_prefix": "s50_",
+    "rag_query": "인수 테스트 관리 인수 시나리오와 실행 상태, 검증 항목 수 집계 database transaction validation authentication CRUD workflow",
+    "app_authorship": "Local Gemma responses and exact local-model edits only",
+    "required_files": [
+      "worker.mjs",
+      "schema.sql",
+      "ui.html"
+    ],
+    "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+    "layout": "분류형 카드와 작업 대시보드"
+  }
+]

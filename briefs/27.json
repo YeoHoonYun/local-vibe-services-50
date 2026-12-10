@@ -1,0 +1,51 @@
+{
+  "id": "27",
+  "slug": "changes",
+  "category": "운영",
+  "name": "변경 요청",
+  "statuses": [
+    "draft",
+    "approved",
+    "deployed"
+  ],
+  "transitions": {
+    "draft": [
+      "approved"
+    ],
+    "approved": [
+      "deployed"
+    ],
+    "deployed": []
+  },
+  "fields": [
+    {
+      "key": "target",
+      "type": "text",
+      "label": "변경대상",
+      "required": true,
+      "sample": "검증 변경대상"
+    },
+    {
+      "key": "risk",
+      "type": "number",
+      "label": "위험도",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "변경 승인과 배포 상태, 위험도 검증",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s27_",
+  "rag_query": "변경 요청 변경 승인과 배포 상태, 위험도 검증 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "상태별 보드와 상세 편집"
+}

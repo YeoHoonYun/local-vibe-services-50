@@ -1,0 +1,15 @@
+{
+ "id": "13",
+ "name": "에디토리얼 캘린더",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "07c6ab6ee369179c9af6a4a99bea8a2fea82b5db35b047800e66f4696db10f53",
+  "worker.mjs": "e8cb71a14ab667304b0bbf8ec0ace8ecd8a5b6ec407235a8febc5593d93b2a4b",
+  "ui.html": "69f26c9dfb9c0ed43d749359a7fedafb2045c5e451c58d70c3da04e064305906"
+ }
+}

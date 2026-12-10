@@ -1,0 +1,50 @@
+{
+  "id": "01",
+  "slug": "tasks",
+  "category": "업무",
+  "name": "칸반 프로젝트",
+  "statuses": [
+    "todo",
+    "doing",
+    "done"
+  ],
+  "transitions": {
+    "todo": [
+      "doing"
+    ],
+    "doing": [
+      "done"
+    ],
+    "done": []
+  },
+  "fields": [
+    {
+      "key": "priority",
+      "type": "text",
+      "label": "우선순위",
+      "required": true,
+      "sample": "검증 우선순위"
+    },
+    {
+      "key": "estimate",
+      "type": "number",
+      "label": "예상시간",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "마감일과 우선순위별 작업 보드, 진행 중 작업량과 완료율",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s01_",
+  "rag_query": "칸반 프로젝트 마감일과 우선순위별 작업 보드, 진행 중 작업량과 완료율 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "업무 테이블과 지표 대시보드"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "39",
+ "name": "이벤트 참가자",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "a65be0a5c6ffed85476d3713d71c25388a8c57ab69c80f9e99d2b3e336b90fc9",
+  "worker.mjs": "ec358705543b613002d737f9edd6786a142f08c8870741ec927604584fbc9b65",
+  "ui.html": "4fb134723101eaba2e91127121f7064288776557d528584c891685a928522bde"
+ }
+}

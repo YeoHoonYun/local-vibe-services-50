@@ -1,0 +1,50 @@
+{
+  "id": "03",
+  "slug": "roadmap",
+  "category": "업무",
+  "name": "제품 로드맵",
+  "statuses": [
+    "proposed",
+    "planned",
+    "released"
+  ],
+  "transitions": {
+    "proposed": [
+      "planned"
+    ],
+    "planned": [
+      "released"
+    ],
+    "released": []
+  },
+  "fields": [
+    {
+      "key": "quarter",
+      "type": "text",
+      "label": "목표분기",
+      "required": true,
+      "sample": "검증 목표분기"
+    },
+    {
+      "key": "impact",
+      "type": "number",
+      "label": "영향도",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "우선순위 결정과 분기별 출시 계획",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s03_",
+  "rag_query": "제품 로드맵 우선순위 결정과 분기별 출시 계획 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "검색 목록과 상세 패널"
+}

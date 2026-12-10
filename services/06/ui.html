@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고객 CRM</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --error: #ef4444;
+            --success: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h1#app-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        #summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .summary-label { font-size: 0.875rem; color: var(--text-muted); }
+        .summary-value { font-size: 1.25rem; font-weight: bold; }
+
+        #item-form {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        input, select {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        button#save-item {
+            background: var(--primary);
+            color: white;
+            border: none;
+            height: 42px;
+        }
+
+        button#save-item:hover {
+            background: var(--primary-hover);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        #search-input, #status-filter {
+            max-width: 300px;
+        }
+
+        .list-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f1f5f9;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        #feedback {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .error { background: #fee2e2; color: var(--error); display: block !important; }
+        .success { background: #dcfce7; color: var(--success); display: block !important; }
+
+        .btn-export {
+            background: #fff;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="app-title">고객 CRM</h1>
+
+        <div id="summary"></div>
+
+        <form id="item-form">
+            <input type="hidden" id="item-id" name="id">
+            <div class="form-group">
+                <label for="title">고객명/회사명</label>
+                <input type="text" id="title" name="title" required minlength="1" maxlength="100">
+            </div>
+            <div class="form-group">
+                <label for="email">이메일</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="value">예상거래액</label>
+                <input type="number" id="value" name="value" required min="0">
+            </div>
+            <button type="submit" id="save-item">저장</button>
+            <button type="button" id="cancel-edit" style="display:none">취소</button>
+        </form>
+
+        <div class="controls">
+            <input type="text" id="search-input" placeholder="검색...">
+            <select id="status-filter">
+                <option value="">모든 단계</option>
+                <option value="lead">Lead</option>
+                <option value="qualified">Qualified</option>
+                <option value="customer">Customer</option>
+            </select>
+            <button class="btn-export" id="export-csv">CSV 내보내기</button>
+        </div>
+
+        <p id="feedback" role="status"></p>
+
+        <div class="list-container">
+            <table id="items-table">
+                <thead>
+                    <tr>
+                        <th>이름</th>
+                        <th>이메일</th>
+                        <th>거래액</th>
+                        <th>단계</th>
+                        <th>관리</th>
+                    </tr>
+                </thead>
+                <tbody id="items-list"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            items: [],
+            editingId: null
+        };
+
+        const elements = {
+            form: document.getElementById('item-form'),
+            list: document.getElementById('items-list'),
+            summary: document.getElementById('summary'),
+            feedback: document.getElementById('feedback'),
+            search: document.getElementById('search-input'),
+            filter: document.getElementById('status-filter'),
+            exportBtn: document.getElementById('export-csv'),
+            cancelBtn: document.getElementById('cancel-edit')
+        };
+
+        async function api(path, method = 'GET', body = null) {
+            const options = { method, headers: { 'Content-Type': 'application/json' } };
+            if (body) options.body = JSON.stringify(body);
+            const res = await fetch(`api${path}`, options);
+            if (res.status === 401) alert('인증 오류');
+            if (res.status === 404) throw new Error('데이터를 찾을 수 없습니다.');
+            if (res.status === 409) throw new Error('중복된 데이터가 존재합니다.');
+            if (!res.ok) {
+                const err = await res.json();
+                throw new Error(err.error || '오류가 발생했습니다.');
+            }
+            return res.status === 204 ? null : res.json();
+        }
+
+        function showFeedback(msg, type = 'success') {
+            elements.feedback.textContent = msg;
+            elements.feedback.className = type;
+            setTimeout(() => elements.feedback.className = '', 3000);
+        }
+
+        async function loadSummary() {
+            const data = await api('/summary');
+            let html = `<div class="summary-card"><div class="summary-label">총 고객 수</div><div class="summary-value">${data.total}</div></div>`;
+            for (const [status, count] of Object.entries(data.by_status)) {
+                html += `<div class="summary-card"><div class="summary-label">${status}</div><div class="summary-value">${count}</div></div>`;
+            }
+            const totalVal = data.numeric_totals.value || 0;
+            html += `<div class="summary-card"><div class="summary-label">총 예상거래액</div><div class="summary-value">${totalVal.toLocaleString()}원</div></div>`;
+            elements.summary.innerHTML = html;
+        }
+
+        async function loadItems() {
+            const q = elements.search.value;
+            const status = elements.filter.value;
+            const data = await api(`/items?q=${encodeURIComponent(q)}&status=${status}`);
+            state.items = data.items;
+            renderList();
+        }
+
+        function renderList() {
+            elements.list.innerHTML = '';
+            state.items.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.dataset.recordId = item.id;
+                
+                const tdTitle = document.createElement('td');
+                tdTitle.textContent = item.title;
+                
+                const tdEmail = document.createElement('td');
+                tdEmail.textContent = item.data.email;
+                
+                const tdVal = document.createElement('td');
+                tdVal.textContent = Number(item.data.value).toLocaleString() + '원';
+                
+                const tdStatus = document.createElement('td');
+                const sel = document.createElement('select');
+                sel.dataset.action = 'transition';
+                
+                const transitions = {
+                    'lead': ['qualified'],
+                    'qualified': ['customer'],
+                    'customer': []
+                };
+                
+                const current = item.status;
+                const optCurrent = document.createElement('option');
+                optCurrent.value = current;
+                optCurrent.textContent = current;
+                optCurrent.selected = true;
+                sel.appendChild(optCurrent);
+
+                (transitions[current] || []).forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s;
+                    opt.textContent = s;
+                    sel.appendChild(opt);
+                });
+
+                sel.onchange = async (e) => {
+                    try {
+                        const updated = await api(`/items/${item.id}/transition`, 'POST', { status: e.target.value });
+                        showFeedback('단계가 변경되었습니다.');
+                        loadItems();
+                        loadSummary();
+                    } catch (e) { alert(e.message); loadItems(); }
+                };
+
+                tdStatus.appendChild(sel);
+
+                const tdActions = document.createElement('td');
+                tdActions.className = 'actions';
+                
+                const btnEdit = document.createElement('button');
+                btnEdit.textContent = '수정';
+                btnEdit.dataset.action = 'edit';
+                btnEdit.onclick = () => editItem(item);
+                
+                const btnDel = document.createElement('button');
+                btnDel.textContent = '삭제';
+                btnDel.dataset.action = 'delete';
+                btnDel.onclick = async () => {
+                    if (!confirm('정말 삭제하시겠습니까?')) return;
+                    try {
+                        await api(`/items/${item.id}`, 'DELETE');
+                        showFeedback('삭제되었습니다.');
+                        loadItems();
+                        loadSummary();
+                    } catch (e) { alert(e.message); }
+                };
+
+                tdActions.append(btnEdit, btnDel);
+
+                tr.append(tdTitle, tdEmail, tdVal, tdStatus, tdActions);
+                elements.list.appendChild(tr);
+            });
+        }
+
+        function editItem(item) {
+            state.editingId = item.id;
+            elements.form.title.value = item.title;
+            elements.form.email.value = item.data.email;
+            elements.form.value.value = item.data.value;
+            elements.cancelBtn.style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        elements.cancelBtn.onclick = () => {
+            state.editingId = null;
+            elements.form.reset();
+            elements.cancelBtn.style.display = 'none';
+        };
+
+        elements.form.onsubmit = async (e) => {
+            e.preventDefault();
+            const payload = {
+                title: elements.form.title.value,
+                data: {
+                    email: elements.form.email.value,
+                    value: Number(elements.form.value.value)
+                }
+            };
+
+            try {
+                if (state.editingId) {
+                    await api(`/items/${state.editingId}`, 'PATCH', payload);
+                    showFeedback('수정되었습니다.');
+                } else {
+                    await api('/items', 'POST', payload);
+                    showFeedback('등록되었습니다.');
+                }
+                elements.form.reset();
+                state.editingId = null;
+                elements.cancelBtn.style.display = 'none';
+                loadItems();
+                loadSummary();
+            } catch (e) {
+                showFeedback(e.message, 'error');
+            }
+        };
+
+        elements.search.oninput = loadItems;
+        elements.filter.onchange = loadItems;
+        elements.exportBtn.onclick = () => {
+            window.location.href = 'api/export.csv';
+        };
+
+        async function init() {
+            try {
+                await loadSummary();
+                await loadItems();
+            } catch (e) {
+                showFeedback('초기 로딩 실패: ' + e.message, 'error');
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

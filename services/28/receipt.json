@@ -1,0 +1,15 @@
+{
+ "id": "28",
+ "name": "릴리스 관리",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "5401b8b371a74a528205ab3f16306c4f17977bfb8413175b10790e0adc2d36b0",
+  "worker.mjs": "e74c588bbcba4295a2a0cf9e9e3f85c5d9dca1e0ee727d767880c8ee217cf58a",
+  "ui.html": "4efd0ff50309610b8dd4b1e555c1a34b485cadf5b47b1f80b3add7d7aa3c03a8"
+ }
+}

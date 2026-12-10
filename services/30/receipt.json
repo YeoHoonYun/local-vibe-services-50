@@ -1,0 +1,15 @@
+{
+ "id": "30",
+ "name": "작업 실행 기록",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "80a2179b404da3eb7caa44ff615a197eb0013828eb64b236fa2693b170ef7381",
+  "worker.mjs": "fc64e4728ddb3a7a947071481cf28d484378ccea8eec093571d789f95f05a40d",
+  "ui.html": "ce7f80e66f4bdb12f8a3a7ba8d00b5c52d88a982369b1c3190c429428c8fe55f"
+ }
+}

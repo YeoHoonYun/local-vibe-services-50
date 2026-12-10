@@ -1,0 +1,15 @@
+{
+ "id": "36",
+ "name": "멤버 디렉터리",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "b87a83077b0005904a3d2c8014d0902e7c4d55198228460f05e96fb868ce0f99",
+  "worker.mjs": "6a7153ba9c96e3b9e0a7add80b52c241029f1fa2766275b5013c3a739b84d7fc",
+  "ui.html": "010729ee0aaf5ab88d94e0347e243514eff67621da13ab7993ba194052f2dd08"
+ }
+}

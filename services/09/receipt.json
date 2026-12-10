@@ -1,0 +1,15 @@
+{
+ "id": "09",
+ "name": "고객 온보딩",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "fafdea137e4feed6b5e70b6e24c19ae3198f87bc01a075a19b3e32fdee00e0b0",
+  "worker.mjs": "54618b02ffa517339ce24d48da0beeff49c6fff62ed2fa9505e28cdd8eec71eb",
+  "ui.html": "ecc06ef3a807c156a6cad0af2fa6a44ccc04ad10a428fba245d49561d55d5895"
+ }
+}

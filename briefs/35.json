@@ -1,0 +1,50 @@
+{
+  "id": "35",
+  "slug": "expenses",
+  "category": "자산",
+  "name": "비용 신청",
+  "statuses": [
+    "draft",
+    "submitted",
+    "approved"
+  ],
+  "transitions": {
+    "draft": [
+      "submitted"
+    ],
+    "submitted": [
+      "approved"
+    ],
+    "approved": []
+  },
+  "fields": [
+    {
+      "key": "category",
+      "type": "text",
+      "label": "비용분류",
+      "required": true,
+      "sample": "검증 비용분류"
+    },
+    {
+      "key": "amount",
+      "type": "number",
+      "label": "신청금액",
+      "required": true,
+      "min": 0,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "비용 제출과 승인, 분류별 금액 집계",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s35_",
+  "rag_query": "비용 신청 비용 제출과 승인, 분류별 금액 집계 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "분류형 카드와 작업 대시보드"
+}

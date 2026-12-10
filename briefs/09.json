@@ -1,0 +1,51 @@
+{
+  "id": "09",
+  "slug": "onboarding",
+  "category": "고객",
+  "name": "고객 온보딩",
+  "statuses": [
+    "invited",
+    "in_progress",
+    "completed"
+  ],
+  "transitions": {
+    "invited": [
+      "in_progress"
+    ],
+    "in_progress": [
+      "completed"
+    ],
+    "completed": []
+  },
+  "fields": [
+    {
+      "key": "contact",
+      "type": "email",
+      "label": "담당이메일",
+      "required": true,
+      "sample": "qa@example.com"
+    },
+    {
+      "key": "progress",
+      "type": "number",
+      "label": "진행률",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "sample": 3
+    }
+  ],
+  "domain_requirement": "고객 도입 과정과 진행률, 완료 체크",
+  "unique_fields": [],
+  "computed": null,
+  "table_prefix": "s09_",
+  "rag_query": "고객 온보딩 고객 도입 과정과 진행률, 완료 체크 database transaction validation authentication CRUD workflow",
+  "app_authorship": "Local Gemma responses and exact local-model edits only",
+  "required_files": [
+    "worker.mjs",
+    "schema.sql",
+    "ui.html"
+  ],
+  "completion": "SQLite persistence, authenticated API, owner isolation, CRUD, search/status filter, transition/audit, summaries, CSV, UI CRUD and responsive browser checks",
+  "layout": "타임라인과 작업 폼"
+}

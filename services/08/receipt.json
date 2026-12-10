@@ -1,0 +1,15 @@
+{
+ "id": "08",
+ "name": "영업 파이프라인",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "e5ce2d4af72165fa443cac11e2c6d67b6ae4bbe15918f4ca6fac9a8df5fed8e5",
+  "worker.mjs": "f736188ba95b4026dd51b09fc3e45f449d86db5c44f1e6110fda3661817b9c5c",
+  "ui.html": "07990fc3ca904cc3445a2827956b2e3bbb71b1d7f62bea180caf5aa05cef8b05"
+ }
+}

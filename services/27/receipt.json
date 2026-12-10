@@ -1,0 +1,15 @@
+{
+ "id": "27",
+ "name": "변경 요청",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "eac171aedcaffcc49d923bb2b63a0ad2bdf7f423c3f64a9dc072c0ff21fa3b00",
+  "worker.mjs": "5d0353298799819a2b787f7cd6a811e190d66916665afd3801bf35c73db318d9",
+  "ui.html": "179419f9af8c826cd905ffbba8b729583deac67b2e4b998fe4c243316104776c"
+ }
+}

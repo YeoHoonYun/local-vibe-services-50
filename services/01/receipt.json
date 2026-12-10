@@ -1,0 +1,15 @@
+{
+ "id": "01",
+ "name": "칸반 프로젝트",
+ "accepted": true,
+ "authorship": "Local Gemma 4 31B Q8_0: backend, UI and SQL",
+ "checks": {
+  "pass": 28,
+  "total": 28
+ },
+ "sha256": {
+  "schema.sql": "afc929888bcfc509dd134d484763feb473878e0344e2ae334fbcfd6b2d07426c",
+  "worker.mjs": "6bc6bcc4c258ef8f1415389cf4a76bf8b21659c7c06aaf89701287993cc39d9a",
+  "ui.html": "f32e38d8b691b7a75e5eed14b72ed64daa652a08fc8fe10132a3809982bb72ac"
+ }
+}
